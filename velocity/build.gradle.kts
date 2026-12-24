@@ -23,3 +23,20 @@ dependencies {
     api(project(":common"))
     compileOnly(libs.velocity.api)
 }
+
+tasks {
+    shadowJar {
+        exclude(
+            "kotlin/**",
+            "kotlinx/coroutines/**",
+            "META-INF/kotlin-stdlib*.kotlin_module",
+            "META-INF/kotlinx-coroutines-*.kotlin_module",
+            "META-INF/services/kotlinx.coroutines.**",
+            "META-INF/kotlinx_coroutines_core.version",
+            "META-INF/proguard/coroutines.pro",
+            "META-INF/com.android.tools/**",
+            "_COROUTINE/**",
+            "DebugProbesKt.bin",
+        )
+    }
+}

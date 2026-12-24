@@ -16,6 +16,8 @@ This repository is a fork of [Cubxity/UnifiedMetrics](https://github.com/Cubxity
 
 Fabric also needs Fabric API and fabric-language-kotlin. `database-config-lib` is recommended for YAML config.
 
+Velocity also needs MCKotlin.
+
 ## Install
 
 Build the platform jar, then put it in:

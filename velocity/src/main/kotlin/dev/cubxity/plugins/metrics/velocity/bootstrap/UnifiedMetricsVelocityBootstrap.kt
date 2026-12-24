@@ -21,6 +21,7 @@ import com.google.inject.Inject
 import com.velocitypowered.api.event.Subscribe
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent
+import com.velocitypowered.api.plugin.Dependency
 import com.velocitypowered.api.plugin.Plugin
 import com.velocitypowered.api.plugin.annotation.DataDirectory
 import com.velocitypowered.api.proxy.ProxyServer
@@ -36,7 +37,8 @@ import java.nio.file.Path
     id = "unifiedmetrics",
     name = "UnifiedMetrics",
     description = "Fully-featured metrics plugin for Minecraft servers",
-    authors = ["Cubxity"]
+    authors = ["Cubxity"],
+    dependencies = [Dependency(id = "mckotlin-velocity")]
 )
 class UnifiedMetricsVelocityBootstrap @Inject constructor(
     @DataDirectory

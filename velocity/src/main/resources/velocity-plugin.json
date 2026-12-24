@@ -6,6 +6,11 @@
   "authors": [
     "Cubxity"
   ],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "id": "mckotlin-velocity",
+      "optional": false
+    }
+  ],
   "main": "dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap"
 }
