@@ -14,7 +14,7 @@ dependencies {
 
 group = "dev.cubxity.plugins"
 description = "Fully featured metrics collector agent for Minecraft servers."
-version = "0.3.10-SNAPSHOT"
+version = "0.4.0"
 
 base {
     archivesName.set("unifiedmetrics-${project.name}")
