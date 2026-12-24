@@ -29,8 +29,8 @@ import dev.cubxity.plugins.metrics.api.platform.PlatformType
 import dev.cubxity.plugins.metrics.common.UnifiedMetricsBootstrap
 import dev.cubxity.plugins.metrics.common.plugin.dispatcher.CurrentThreadDispatcher
 import dev.cubxity.plugins.metrics.velocity.UnifiedMetricsVelocityPlugin
-import dev.cubxity.plugins.metrics.velocity.logger.Slf4jLogger
 import kotlinx.coroutines.CoroutineDispatcher
+import org.slf4j.Logger
 import java.nio.file.Path
 import kotlin.jvm.optionals.getOrDefault
 
@@ -44,7 +44,7 @@ class UnifiedMetricsVelocityBootstrap @Inject constructor(
     @DataDirectory
     override val dataDirectory: Path,
     val server: ProxyServer,
-    pluginLogger: org.slf4j.Logger,
+    override val logger: Logger,
     private val description: PluginDescription,
 ) : UnifiedMetricsBootstrap {
     private val plugin = UnifiedMetricsVelocityPlugin(this)
@@ -56,8 +56,6 @@ class UnifiedMetricsVelocityBootstrap @Inject constructor(
     override val serverBrand: String get() = server.version.name
 
     override val configDirectory: Path get() = dataDirectory
-
-    override val logger = Slf4jLogger(pluginLogger)
 
     override val dispatcher: CoroutineDispatcher = CurrentThreadDispatcher
 

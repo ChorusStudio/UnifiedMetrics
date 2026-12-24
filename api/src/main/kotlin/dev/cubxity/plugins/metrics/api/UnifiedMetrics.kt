@@ -17,10 +17,10 @@
 
 package dev.cubxity.plugins.metrics.api
 
-import dev.cubxity.plugins.metrics.api.logging.Logger
 import dev.cubxity.plugins.metrics.api.metric.MetricsManager
 import dev.cubxity.plugins.metrics.api.platform.Platform
 import kotlinx.coroutines.CoroutineDispatcher
+import org.slf4j.Logger
 
 /**
  * The UnifiedMetrics API

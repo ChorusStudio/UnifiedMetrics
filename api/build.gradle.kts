@@ -15,9 +15,14 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+plugins {
+    `java-library`
+}
+
 dependencies {
     api(libs.kotlinx.coroutines.core)
     api(libs.kotlinx.serialization.core)
+    compileOnlyApi(libs.slf4j)
 }
 
 java {

@@ -21,9 +21,9 @@ import dev.cubxity.plugins.metrics.api.platform.PlatformType
 import dev.cubxity.plugins.metrics.bukkit.BukkitDispatcher
 import dev.cubxity.plugins.metrics.bukkit.UnifiedMetricsBukkitPlugin
 import dev.cubxity.plugins.metrics.common.UnifiedMetricsBootstrap
-import dev.cubxity.plugins.metrics.common.plugin.logger.JavaLogger
 import kotlinx.coroutines.CoroutineDispatcher
 import org.bukkit.plugin.java.JavaPlugin
+import org.slf4j.Logger
 import java.nio.file.Path
 
 @Suppress("MemberVisibilityCanBePrivate")
@@ -40,7 +40,7 @@ class UnifiedMetricsBukkitBootstrap : JavaPlugin(), UnifiedMetricsBootstrap {
 
     override val configDirectory: Path get() = dataFolder.toPath()
 
-    override val logger = JavaLogger(getLogger())
+    override val logger: Logger = getSLF4JLogger()
 
     override val dispatcher: CoroutineDispatcher = BukkitDispatcher(this)
 

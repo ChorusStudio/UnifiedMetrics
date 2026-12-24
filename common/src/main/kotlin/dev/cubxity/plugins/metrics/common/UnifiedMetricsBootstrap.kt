@@ -17,9 +17,9 @@
 
 package dev.cubxity.plugins.metrics.common
 
-import dev.cubxity.plugins.metrics.api.logging.Logger
 import dev.cubxity.plugins.metrics.api.platform.PlatformType
 import kotlinx.coroutines.CoroutineDispatcher
+import org.slf4j.Logger
 import java.nio.file.Path
 
 interface UnifiedMetricsBootstrap {

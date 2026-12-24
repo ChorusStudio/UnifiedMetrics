@@ -139,7 +139,7 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
                 try {
                     file.writeText(yaml.encodeToString(serializer, config))
                 } catch (exception: Exception) {
-                    plugin.apiProvider.logger.severe("An error occurred whilst saving driver config file ", exception)
+                    plugin.apiProvider.logger.error("An error occurred whilst saving driver config file ", exception)
                 }
 
                 val driver = factory.createDriver(plugin.apiProvider, config)
@@ -147,7 +147,7 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
 
                 this.driver = driver
             } catch (error: Throwable) {
-                plugin.apiProvider.logger.severe("An error occurred whilst initializing metrics driver $name", error)
+                plugin.apiProvider.logger.error("An error occurred whilst initializing metrics driver $name", error)
             }
         }
         plugin.bootstrap.logger.info("Driver '$name' initialized ($time ms).")

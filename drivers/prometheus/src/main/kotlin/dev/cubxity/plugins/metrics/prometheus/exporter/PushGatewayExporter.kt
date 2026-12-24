@@ -72,7 +72,7 @@ class PushGatewayExporter(
                         if (error is CancellationException) {
                             ensureActive()
                         }
-                        api.logger.severe("An error occurred whilst writing samples to Prometheus", error)
+                        api.logger.error("An error occurred whilst writing samples to Prometheus", error)
                     }
                 }
                 delay(max(0, interval - time).milliseconds)

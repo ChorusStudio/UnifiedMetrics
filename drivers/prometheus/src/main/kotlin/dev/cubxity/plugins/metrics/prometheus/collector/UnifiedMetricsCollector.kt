@@ -31,7 +31,7 @@ class UnifiedMetricsCollector(private val api: UnifiedMetrics) : Collector() {
 
             metrics.toPrometheus()
         } catch (exception: Exception) {
-            api.logger.severe("An error occurred whilst collecting metrics", exception)
+            api.logger.error("An error occurred whilst collecting metrics", exception)
             emptyList()
         }
     }

@@ -21,13 +21,12 @@ import dev.cubxity.plugins.metrics.api.platform.PlatformType
 import dev.cubxity.plugins.metrics.common.UnifiedMetricsBootstrap
 import dev.cubxity.plugins.metrics.common.plugin.dispatcher.CurrentThreadDispatcher
 import dev.cubxity.plugins.metrics.fabric.UnifiedMetricsFabricPlugin
-import dev.cubxity.plugins.metrics.fabric.logger.Log4jLogger
 import kotlinx.coroutines.CoroutineDispatcher
 import net.fabricmc.api.DedicatedServerModInitializer
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.server.MinecraftServer
-import org.apache.logging.log4j.LogManager
+import org.slf4j.LoggerFactory
 import java.nio.file.Path
 import kotlin.jvm.optionals.getOrNull
 
@@ -47,7 +46,7 @@ class UnifiedMetricsFabricBootstrap : DedicatedServerModInitializer, UnifiedMetr
 
     override val configDirectory: Path = FabricLoader.getInstance().configDir.resolve("unifiedmetrics")
 
-    override val logger = Log4jLogger(LogManager.getLogger("UnifiedMetrics"))
+    override val logger = LoggerFactory.getLogger("UnifiedMetrics")
 
     override val dispatcher: CoroutineDispatcher = CurrentThreadDispatcher
 

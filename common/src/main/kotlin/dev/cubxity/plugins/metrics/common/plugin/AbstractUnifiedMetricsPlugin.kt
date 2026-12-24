@@ -54,7 +54,7 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
         try {
             saveConfig()
         } catch (exception: Exception) {
-            apiProvider.logger.severe("An error occurred whilst saving plugin config file", exception)
+            apiProvider.logger.error("An error occurred whilst saving plugin config file", exception)
         }
 
         UnifiedMetricsProvider.register(apiProvider)

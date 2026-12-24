@@ -24,6 +24,7 @@ kotaml = "0.114.0"
 snakeyaml-engine = "5.0.0"
 okio = "3.18.2"
 prometheus = "0.16.0"
+slf4j = "2.0.20"
 
 [plugins]
 loom-remap = { id = "net.fabricmc.fabric-loom-remap", version.ref = "fabric-loom" }
@@ -56,6 +57,8 @@ prometheus-simpleclient = { module = "io.prometheus:simpleclient", version.ref =
 prometheus-simpleclient-common = { module = "io.prometheus:simpleclient_common", version.ref = "prometheus" }
 prometheus-httpserver = { module = "io.prometheus:simpleclient_httpserver", version.ref = "prometheus" }
 prometheus-pushgateway = { module = "io.prometheus:simpleclient_pushgateway", version.ref = "prometheus" }
+
+slf4j = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 
 [bundles]
 fabric = [
