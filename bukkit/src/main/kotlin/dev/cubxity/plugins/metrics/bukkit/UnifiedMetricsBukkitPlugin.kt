@@ -21,6 +21,7 @@ import dev.cubxity.plugins.metrics.api.UnifiedMetrics
 import dev.cubxity.plugins.metrics.api.metric.collector.asCollection
 import dev.cubxity.plugins.metrics.bukkit.bootstrap.UnifiedMetricsBukkitBootstrap
 import dev.cubxity.plugins.metrics.bukkit.metric.events.EventsCollection
+import dev.cubxity.plugins.metrics.bukkit.metric.server.PingCollector
 import dev.cubxity.plugins.metrics.bukkit.metric.server.ServerCollector
 import dev.cubxity.plugins.metrics.bukkit.metric.tick.TickCollection
 import dev.cubxity.plugins.metrics.bukkit.metric.world.WorldCollection
@@ -43,6 +44,7 @@ class UnifiedMetricsBukkitPlugin(
                 if (world) registerCollection(WorldCollection(bootstrap))
                 if (tick) registerCollection(TickCollection(bootstrap))
                 if (events) registerCollection(EventsCollection(bootstrap))
+                if (ping) registerCollection(PingCollector(bootstrap).asCollection())
             }
         }
     }

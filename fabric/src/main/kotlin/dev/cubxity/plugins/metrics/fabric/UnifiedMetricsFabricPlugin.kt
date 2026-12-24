@@ -21,6 +21,7 @@ import dev.cubxity.plugins.metrics.api.metric.collector.asCollection
 import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.fabric.bootstrap.UnifiedMetricsFabricBootstrap
 import dev.cubxity.plugins.metrics.fabric.metrics.events.EventsCollection
+import dev.cubxity.plugins.metrics.fabric.metrics.server.PingCollector
 import dev.cubxity.plugins.metrics.fabric.metrics.server.ServerCollector
 import dev.cubxity.plugins.metrics.fabric.metrics.tick.TickCollection
 import dev.cubxity.plugins.metrics.fabric.metrics.world.WorldCollector
@@ -37,6 +38,7 @@ class UnifiedMetricsFabricPlugin(
                 if (world) registerCollection(WorldCollector(bootstrap).asCollection())
                 if (tick) registerCollection(TickCollection())
                 if (events) registerCollection(EventsCollection())
+                if (ping) registerCollection(PingCollector(bootstrap).asCollection())
             }
         }
     }

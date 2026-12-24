@@ -32,7 +32,6 @@ import org.bukkit.event.player.AsyncPlayerChatEvent
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent
 import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.event.player.PlayerQuitEvent
-import org.bukkit.event.server.ServerListPingEvent
 
 @Suppress("UNUSED_PARAMETER")
 class EventsCollection(private val bootstrap: UnifiedMetricsBukkitBootstrap) : CollectorCollection, Listener {
@@ -40,10 +39,9 @@ class EventsCollection(private val bootstrap: UnifiedMetricsBukkitBootstrap) : C
     private val joinCounter = Counter(Metrics.Events.JOIN, valueStoreFactory = VolatileDoubleStore)
     private val quitCounter = Counter(Metrics.Events.QUIT, valueStoreFactory = VolatileDoubleStore)
     private val chatCounter = Counter(Metrics.Events.CHAT)
-    private val pingCounter = Counter(Metrics.Events.PING) // TODO: is this async?
 
     override val collectors: List<Collector> =
-        listOf(loginCounter, joinCounter, quitCounter, chatCounter, pingCounter)
+        listOf(loginCounter, joinCounter, quitCounter, chatCounter)
 
     override val isAsync: Boolean get() = true
 
@@ -73,10 +71,5 @@ class EventsCollection(private val bootstrap: UnifiedMetricsBukkitBootstrap) : C
     @EventHandler
     fun onChat(event: AsyncPlayerChatEvent) {
         chatCounter.inc()
-    }
-
-    @EventHandler
-    fun onPing(event: ServerListPingEvent) {
-        pingCounter.inc()
     }
 }

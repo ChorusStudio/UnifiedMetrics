@@ -23,7 +23,6 @@ import dev.cubxity.plugins.metrics.api.metric.collector.Counter
 import dev.cubxity.plugins.metrics.api.metric.store.VolatileDoubleStore
 import dev.cubxity.plugins.metrics.common.metric.Metrics
 import dev.cubxity.plugins.metrics.fabric.events.ChatEvent
-import dev.cubxity.plugins.metrics.fabric.events.PingEvent
 import net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents
 
@@ -32,10 +31,9 @@ class EventsCollection : CollectorCollection {
     private val joinCounter = Counter(Metrics.Events.JOIN)
     private val quitCounter = Counter(Metrics.Events.QUIT)
     private val chatCounter = Counter(Metrics.Events.CHAT, valueStoreFactory = VolatileDoubleStore)
-    private val pingCounter = Counter(Metrics.Events.PING)
 
     override val collectors: List<Collector> =
-        listOf(loginCounter, joinCounter, quitCounter, chatCounter, pingCounter)
+        listOf(loginCounter, joinCounter, quitCounter, chatCounter)
 
     override fun initialize() {
         ServerLoginConnectionEvents.INIT.register { _, _ ->
@@ -49,9 +47,6 @@ class EventsCollection : CollectorCollection {
         }
         ChatEvent.EVENT.register {
             chatCounter.inc()
-        }
-        PingEvent.EVENT.register {
-            pingCounter.inc()
         }
     }
 }

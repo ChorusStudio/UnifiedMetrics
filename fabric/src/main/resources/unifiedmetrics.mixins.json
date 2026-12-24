@@ -4,7 +4,6 @@
     "package": "dev.cubxity.plugins.metrics.fabric.mixins",
     "compatibilityLevel": "JAVA_25",
     "mixins": [
-        "ServerGamePacketListenerImplMixin",
-        "ServerStatusPacketListenerImplMixin"
+        "ServerGamePacketListenerImplMixin"
     ]
 }

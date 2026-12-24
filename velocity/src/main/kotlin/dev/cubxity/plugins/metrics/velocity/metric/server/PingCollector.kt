@@ -15,19 +15,15 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package dev.cubxity.plugins.metrics.fabric.events
+package dev.cubxity.plugins.metrics.velocity.metric.server
 
-import net.fabricmc.fabric.api.event.Event
-import net.fabricmc.fabric.api.event.EventFactory
+import dev.cubxity.plugins.metrics.api.metric.collector.Collector
+import dev.cubxity.plugins.metrics.api.metric.data.Metric
+import dev.cubxity.plugins.metrics.common.metric.server.PingCollector as SharedPingCollector
+import dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap
 
-fun interface PingEvent {
-    fun onPing()
+class PingCollector(bootstrap: UnifiedMetricsVelocityBootstrap) : Collector {
+    private val collector = SharedPingCollector { bootstrap.server.allPlayers.map { it.ping } }
 
-    companion object {
-        @JvmField
-        val EVENT: Event<PingEvent> = EventFactory.createArrayBacked(PingEvent::class.java) { events ->
-            PingEvent { events.forEach(PingEvent::onPing) }
-        }
-    }
-
+    override fun collect(): List<Metric> = collector.collect()
 }

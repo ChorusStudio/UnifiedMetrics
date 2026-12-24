@@ -50,7 +50,8 @@ data class UnifiedMetricsCollectorsConfig(
     val server: Boolean = true,
     val world: Boolean = true,
     val tick: Boolean = true,
-    val events: Boolean = true
+    val events: Boolean = true,
+    val ping: Boolean = true,
 )
 
 private fun env(name: String, default: String): String = System.getenv("UNIFIEDMETRICS_$name") ?: default

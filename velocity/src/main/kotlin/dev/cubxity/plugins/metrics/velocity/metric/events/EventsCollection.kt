@@ -22,7 +22,6 @@ import com.velocitypowered.api.event.connection.DisconnectEvent
 import com.velocitypowered.api.event.connection.PreLoginEvent
 import com.velocitypowered.api.event.player.PlayerChatEvent
 import com.velocitypowered.api.event.player.PlayerChooseInitialServerEvent
-import com.velocitypowered.api.event.proxy.ProxyPingEvent
 import dev.cubxity.plugins.metrics.api.metric.collector.Counter
 import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
 import dev.cubxity.plugins.metrics.api.metric.collector.Collector
@@ -35,10 +34,9 @@ class EventsCollection(private val bootstrap: UnifiedMetricsVelocityBootstrap) :
     private val joinCounter = Counter(Metrics.Events.JOIN)
     private val quitCounter = Counter(Metrics.Events.QUIT)
     private val chatCounter = Counter(Metrics.Events.CHAT)
-    private val pingCounter = Counter(Metrics.Events.PING)
 
     override val collectors: List<Collector> =
-        listOf(loginCounter, joinCounter, quitCounter, chatCounter, pingCounter)
+        listOf(loginCounter, joinCounter, quitCounter, chatCounter)
 
     override fun initialize() {
         bootstrap.server.eventManager.register(bootstrap, this)
@@ -66,10 +64,5 @@ class EventsCollection(private val bootstrap: UnifiedMetricsVelocityBootstrap) :
     @Subscribe
     fun onChat(event: PlayerChatEvent) {
         chatCounter.inc()
-    }
-
-    @Subscribe
-    fun onPing(event: ProxyPingEvent) {
-        pingCounter.inc()
     }
 }

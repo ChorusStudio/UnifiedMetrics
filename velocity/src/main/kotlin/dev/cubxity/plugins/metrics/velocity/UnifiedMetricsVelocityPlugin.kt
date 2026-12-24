@@ -21,6 +21,7 @@ import dev.cubxity.plugins.metrics.api.metric.collector.asCollection
 import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap
 import dev.cubxity.plugins.metrics.velocity.metric.events.EventsCollection
+import dev.cubxity.plugins.metrics.velocity.metric.server.PingCollector
 import dev.cubxity.plugins.metrics.velocity.metric.server.ServerCollector
 
 class UnifiedMetricsVelocityPlugin(
@@ -33,6 +34,7 @@ class UnifiedMetricsVelocityPlugin(
             with(config.metrics.collectors) {
                 if (server) registerCollection(ServerCollector(bootstrap).asCollection())
                 if (events) registerCollection(EventsCollection(bootstrap))
+                if (ping) registerCollection(PingCollector(bootstrap).asCollection())
             }
         }
     }
