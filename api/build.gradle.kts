@@ -16,11 +16,10 @@
  */
 
 plugins {
-    `java-library`
+    id("unifiedmetrics.java-conventions")
 }
 
 dependencies {
     api(libs.kotlinx.coroutines.core)
-    api(libs.kotlinx.serialization.core)
     compileOnlyApi(libs.slf4j)
 }

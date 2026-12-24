@@ -17,43 +17,55 @@
 
 package dev.cubxity.plugins.metrics.common.api
 
-import dev.cubxity.plugins.metrics.api.metric.MetricsDriver
-import dev.cubxity.plugins.metrics.api.metric.MetricsDriverFactory
 import dev.cubxity.plugins.metrics.api.metric.MetricsManager
 import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
 import dev.cubxity.plugins.metrics.api.metric.collector.collect
 import dev.cubxity.plugins.metrics.api.metric.data.Metric
 import dev.cubxity.plugins.metrics.api.util.fastForEach
 import dev.cubxity.plugins.metrics.common.config.yaml
-import dev.cubxity.plugins.metrics.common.plugin.UnifiedMetricsPlugin
+import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.common.plugin.dispatcher.CurrentThreadDispatcher
-import kotlinx.coroutines.withContext
+import dev.cubxity.plugins.metrics.prometheus.PrometheusMetricsDriver
+import dev.cubxity.plugins.metrics.prometheus.config.PrometheusConfig
 import java.nio.file.Files
 import kotlin.system.measureTimeMillis
+import kotlinx.coroutines.withContext
 
-class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsManager {
-    private val driverDirectory = plugin.bootstrap.configDirectory.resolve("driver")
+class MetricsManagerImpl(private val plugin: AbstractUnifiedMetricsPlugin) : MetricsManager {
+    private val driverDirectory = plugin.bootstrap.dataDirectory.resolve("driver")
 
-    private val metricDrivers: MutableMap<String, MetricsDriverFactory<Any>> = HashMap()
-    private var shouldInitialize: Boolean = false
-    private var driver: MetricsDriver? = null
+    private var driver: PrometheusMetricsDriver? = null
 
     override val collections: List<CollectorCollection>
         field: MutableList<CollectorCollection> = ArrayList()
 
     override fun initialize() {
-        shouldInitialize = true
-
-        val driverName = plugin.config.metrics.driver
-        val factory = metricDrivers[driverName]
-
         Files.createDirectories(driverDirectory)
+        plugin.bootstrap.logger.info("Initializing driver 'prometheus'.")
+        val time = measureTimeMillis {
+            try {
+                val file = driverDirectory.toFile().resolve("prometheus.yml")
+                val serializer = PrometheusConfig.serializer()
+                val config = if (file.exists()) {
+                    yaml.decodeFromString(serializer, file.readText())
+                } else {
+                    PrometheusConfig()
+                }
 
-        if (factory != null) {
-            initializeDriver(driverName, factory)
-        } else {
-            plugin.bootstrap.logger.warn("Driver '$driverName' not found. Metrics will be enabled when the driver is loaded.")
+                try {
+                    file.writeText(yaml.encodeToString(serializer, config))
+                } catch (exception: Exception) {
+                    plugin.apiProvider.logger.error("An error occurred whilst saving driver config file ", exception)
+                }
+
+                val driver = PrometheusMetricsDriver(plugin.apiProvider, config)
+                driver.initialize()
+                this.driver = driver
+            } catch (error: Throwable) {
+                plugin.apiProvider.logger.error("An error occurred whilst initializing metrics driver prometheus", error)
+            }
         }
+        plugin.bootstrap.logger.info("Driver 'prometheus' initialized ($time ms).")
     }
 
     override fun registerCollection(collection: CollectorCollection) {
@@ -71,17 +83,6 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
             collection.dispose()
         } catch (error: Throwable) {
             plugin.bootstrap.logger.warn("An error occurred whilst unregistering metric", error)
-        }
-    }
-
-    @Suppress("UNCHECKED_CAST")
-    override fun registerDriver(name: String, factory: MetricsDriverFactory<out Any>) {
-        metricDrivers[name] = factory as MetricsDriverFactory<Any>
-
-        if (shouldInitialize && driver == null) {
-            if (name == plugin.config.metrics.driver) {
-                initializeDriver(name, factory)
-            }
         }
     }
 
@@ -111,43 +112,11 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
     }
 
     override fun dispose() {
-        shouldInitialize = false
-
         collections.toList().fastForEach { collection ->
             unregisterCollection(collection)
         }
 
         driver?.close()
         driver = null
-    }
-
-    private fun initializeDriver(name: String, factory: MetricsDriverFactory<Any>) {
-        plugin.bootstrap.logger.info("Initializing driver '$name'.")
-        val time = measureTimeMillis {
-            try {
-                val file = driverDirectory.toFile().resolve("$name.yml")
-
-                val serializer = factory.configSerializer
-                val config = if (file.exists()) {
-                    yaml.decodeFromString(serializer, file.readText())
-                } else {
-                    factory.defaultConfig
-                }
-
-                try {
-                    file.writeText(yaml.encodeToString(serializer, config))
-                } catch (exception: Exception) {
-                    plugin.apiProvider.logger.error("An error occurred whilst saving driver config file ", exception)
-                }
-
-                val driver = factory.createDriver(plugin.apiProvider, config)
-                driver.initialize()
-
-                this.driver = driver
-            } catch (error: Throwable) {
-                plugin.apiProvider.logger.error("An error occurred whilst initializing metrics driver $name", error)
-            }
-        }
-        plugin.bootstrap.logger.info("Driver '$name' initialized ($time ms).")
     }
 }

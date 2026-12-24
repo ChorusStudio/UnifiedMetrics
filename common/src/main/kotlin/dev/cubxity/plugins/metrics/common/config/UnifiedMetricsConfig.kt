@@ -17,7 +17,12 @@
 
 package dev.cubxity.plugins.metrics.common.config
 
+import com.charleskorn.kaml.Yaml
 import kotlinx.serialization.Serializable
+
+internal val yaml = Yaml {
+    strictMode = false
+}
 
 @Serializable
 data class UnifiedMetricsConfig(
@@ -33,7 +38,6 @@ data class UnifiedMetricsServerConfig(
 @Serializable
 data class UnifiedMetricsMetricsConfig(
     val enabled: Boolean = true,
-    val driver: String = "prometheus",
     val collectors: UnifiedMetricsCollectorsConfig = UnifiedMetricsCollectorsConfig()
 )
 

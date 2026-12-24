@@ -17,8 +17,10 @@
 
 pluginManagement {
     repositories {
+        maven("https://maven.fabricmc.net/") {
+            name = "Fabric"
+        }
         gradlePluginPortal()
-        maven("https://maven.fabricmc.net/")
         mavenCentral()
     }
 }
@@ -34,16 +36,10 @@ dependencyResolutionManagement {
 
 rootProject.name = "UnifiedMetrics"
 
-include("unifiedmetrics-api")
-include("unifiedmetrics-common")
-include("unifiedmetrics-platform-bukkit")
-include("unifiedmetrics-platform-velocity")
-include("unifiedmetrics-platform-fabric")
-include("unifiedmetrics-driver-prometheus")
-
-project(":unifiedmetrics-api").projectDir = file("api")
-project(":unifiedmetrics-common").projectDir = file("common")
-project(":unifiedmetrics-platform-bukkit").projectDir = file("platforms/bukkit")
-project(":unifiedmetrics-platform-velocity").projectDir = file("platforms/velocity")
-project(":unifiedmetrics-platform-fabric").projectDir = file("platforms/fabric")
-project(":unifiedmetrics-driver-prometheus").projectDir = file("drivers/prometheus")
+include(
+    "api",
+    "common",
+    "bukkit",
+    "velocity",
+    "fabric",
+)

@@ -16,11 +16,13 @@
  */
 
 plugins {
+    id("unifiedmetrics.java-conventions")
     alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
-    api(project(":unifiedmetrics-api"))
-    implementation(project(":unifiedmetrics-driver-prometheus"))
+    api(project(":api"))
     implementation(libs.kotaml)
+    implementation(libs.prometheus.httpserver)
+    implementation(libs.prometheus.pushgateway)
 }

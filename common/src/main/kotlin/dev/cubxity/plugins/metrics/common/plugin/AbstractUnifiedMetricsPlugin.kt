@@ -19,31 +19,33 @@ package dev.cubxity.plugins.metrics.common.plugin
 
 import dev.cubxity.plugins.metrics.api.UnifiedMetrics
 import dev.cubxity.plugins.metrics.api.UnifiedMetricsProvider
+import dev.cubxity.plugins.metrics.api.metric.collector.asCollection
+import dev.cubxity.plugins.metrics.common.UnifiedMetricsBootstrap
 import dev.cubxity.plugins.metrics.common.api.UnifiedMetricsApiProvider
 import dev.cubxity.plugins.metrics.common.config.UnifiedMetricsConfig
 import dev.cubxity.plugins.metrics.common.config.yaml
 import dev.cubxity.plugins.metrics.common.metric.system.gc.GCCollection
-import dev.cubxity.plugins.metrics.common.metric.system.memory.MemoryCollection
-import dev.cubxity.plugins.metrics.common.metric.system.process.ProcessCollection
-import dev.cubxity.plugins.metrics.common.metric.system.thread.ThreadCollection
-import dev.cubxity.plugins.metrics.prometheus.PrometheusMetricsDriverFactory
+import dev.cubxity.plugins.metrics.common.metric.system.memory.MemoryCollector
+import dev.cubxity.plugins.metrics.common.metric.system.process.ProcessCollector
+import dev.cubxity.plugins.metrics.common.metric.system.thread.ThreadCollector
+import java.nio.file.Files
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
-import java.nio.file.Files
 
-abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
+abstract class AbstractUnifiedMetricsPlugin {
+    abstract val bootstrap: UnifiedMetricsBootstrap
+
     private var _config: UnifiedMetricsConfig? = null
     private var _apiProvider: UnifiedMetricsApiProvider? = null
 
-    override val config: UnifiedMetricsConfig
+    val config: UnifiedMetricsConfig
         get() = _config ?: error("The UnifiedMetrics plugin is not loaded.")
 
-    override val apiProvider: UnifiedMetricsApiProvider
+    val apiProvider: UnifiedMetricsApiProvider
         get() = _apiProvider ?: error("The UnifiedMetrics plugin is not loaded.")
 
     fun enable() {
         Files.createDirectories(bootstrap.dataDirectory)
-        Files.createDirectories(bootstrap.configDirectory)
 
         _config = loadConfig()
         _apiProvider = UnifiedMetricsApiProvider(this)
@@ -58,7 +60,6 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
         registerPlatformService(apiProvider)
 
         if (config.metrics.enabled) {
-            apiProvider.metricsManager.registerDriver("prometheus", PrometheusMetricsDriverFactory)
             registerPlatformMetrics()
             apiProvider.metricsManager.initialize()
         }
@@ -71,6 +72,7 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
 
         UnifiedMetricsProvider.unregister()
         _apiProvider = null
+        _config = null
     }
 
     open fun registerPlatformService(api: UnifiedMetrics) {
@@ -80,21 +82,20 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
         apiProvider.metricsManager.apply {
             with(config.metrics.collectors) {
                 if (systemGc) registerCollection(GCCollection())
-                if (systemMemory) registerCollection(MemoryCollection())
-                if (systemProcess) registerCollection(ProcessCollection())
-                if (systemThread) registerCollection(ThreadCollection())
+                if (systemMemory) registerCollection(MemoryCollector().asCollection(isAsync = true))
+                if (systemProcess) registerCollection(ProcessCollector().asCollection(isAsync = true))
+                if (systemThread) registerCollection(ThreadCollector().asCollection(isAsync = true))
             }
         }
     }
 
     private fun loadConfig(): UnifiedMetricsConfig {
-        val file = bootstrap.configDirectory.toFile().resolve("config.yml")
-
+        val file = bootstrap.dataDirectory.toFile().resolve("config.yml")
         return if (file.exists()) yaml.decodeFromString(file.readText()) else UnifiedMetricsConfig()
     }
 
     private fun saveConfig() {
-        val file = bootstrap.configDirectory.toFile().resolve("config.yml")
+        val file = bootstrap.dataDirectory.toFile().resolve("config.yml")
         file.writeText(yaml.encodeToString(config))
     }
 }

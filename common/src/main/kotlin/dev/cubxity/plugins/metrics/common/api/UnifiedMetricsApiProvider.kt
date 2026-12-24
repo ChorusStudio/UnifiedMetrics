@@ -21,11 +21,11 @@ import dev.cubxity.plugins.metrics.api.UnifiedMetrics
 import dev.cubxity.plugins.metrics.api.metric.MetricsManager
 import dev.cubxity.plugins.metrics.api.platform.Platform
 import dev.cubxity.plugins.metrics.api.platform.PlatformType
-import dev.cubxity.plugins.metrics.common.plugin.UnifiedMetricsPlugin
+import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import kotlinx.coroutines.CoroutineDispatcher
 import org.slf4j.Logger
 
-class UnifiedMetricsApiProvider(val plugin: UnifiedMetricsPlugin) : UnifiedMetrics {
+class UnifiedMetricsApiProvider(val plugin: AbstractUnifiedMetricsPlugin) : UnifiedMetrics {
     override val platform: Platform = object : Platform {
         override val type: PlatformType get() = plugin.bootstrap.type
     }

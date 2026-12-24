@@ -41,3 +41,8 @@ interface CollectorCollection {
 }
 
 fun CollectorCollection.collect(): List<Metric> = collectors.fastFlatMap { it.collect() }
+
+fun Collector.asCollection(isAsync: Boolean = false): CollectorCollection = object : CollectorCollection {
+    override val collectors: List<Collector> = listOf(this@asCollection)
+    override val isAsync: Boolean = isAsync
+}

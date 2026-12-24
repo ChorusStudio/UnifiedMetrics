@@ -15,40 +15,7 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
-
 plugins {
-    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.serialization) apply false
-    alias(libs.plugins.shadow) apply false
     alias(libs.plugins.loom.remap) apply false
-}
-
-allprojects {
-    group = "dev.cubxity.plugins"
-    description = "Fully featured metrics collector agent for Minecraft servers."
-    version = "0.3.10-SNAPSHOT"
-}
-
-subprojects {
-    apply(plugin = "java")
-    apply(plugin = "org.jetbrains.kotlin.jvm")
-
-    extensions.configure<JavaPluginExtension> {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
-
-    extensions.configure<KotlinJvmProjectExtension> {
-        compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_21)
-            freeCompilerArgs.add("-opt-in=kotlin.RequiresOptIn")
-        }
-    }
-
-    tasks.withType<JavaCompile>().configureEach {
-        options.release.set(21)
-        options.encoding = "UTF-8"
-    }
 }

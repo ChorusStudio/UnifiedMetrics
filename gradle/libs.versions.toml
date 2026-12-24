@@ -4,7 +4,6 @@ fabric-loom = "1.20.2"
 
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
-kotlinx-serialization = "1.13.0"
 shadow = "9.6.1"
 
 # Minecraft
@@ -45,7 +44,6 @@ paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
 velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity" }
 
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
-kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 
 kotaml = { module = "io.heapy.kotaml:kotaml", version.ref = "kotaml" }
 

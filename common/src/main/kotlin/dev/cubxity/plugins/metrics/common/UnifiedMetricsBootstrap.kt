@@ -23,38 +23,11 @@ import org.slf4j.Logger
 import java.nio.file.Path
 
 interface UnifiedMetricsBootstrap {
-    /**
-     * The plugin's platform type
-     */
     val type: PlatformType
 
-    /**
-     * The installed plugin's version
-     */
-    val version: String
-
-    /**
-     * The server's brand
-     */
-    val serverBrand: String
-
-    /**
-     * The plugin's data directory
-     */
     val dataDirectory: Path
 
-    /**
-     * The plugin's config directory
-     */
-    val configDirectory: Path get() = dataDirectory
-
-    /**
-     * The platform's logger
-     */
     val logger: Logger
 
-    /**
-     * The platform's dispatcher
-     */
     val dispatcher: CoroutineDispatcher
 }

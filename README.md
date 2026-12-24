@@ -76,7 +76,7 @@ and [YourKit YouMonitor](https://www.yourkit.com/youmonitor/).
 
 **Requirements:**
 
-- JDK 21+ (25+ for Velocity)
+- JDK 25+
 - Git (Optional)
 
 To build UnifiedMetrics, you need to obtain the source code first. You can download the source from GitHub or use the
@@ -95,7 +95,7 @@ $ ./gradlew assemble
 To build a specific subproject, you can prefix it with the subproject path. For example:
 
 ```bash
-$ ./gradlew :unifiedmetrics-platform-bukkit:assemble
+$ ./gradlew :bukkit:assemble
 ```
 
 The output artifacts can be found in `subproject/build/libs`.
@@ -129,7 +129,7 @@ dependencies {
 
 ### Usage
 
-Add `:unifiedmetrics-api` as a dependency (compileOnly/provided). Prefer using platform's service manager if possible.
+Add `:api` as a dependency (compileOnly/provided). Prefer using platform's service manager if possible.
 
 ```kotlin
 import dev.cubxity.plugins.metrics.api.UnifiedMetricsProvider

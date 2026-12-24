@@ -29,8 +29,6 @@ interface MetricsManager {
 
     fun unregisterCollection(collection: CollectorCollection)
 
-    fun registerDriver(name: String, factory: MetricsDriverFactory<out Any>)
-
     /**
      * This should be called asynchronously
      */
