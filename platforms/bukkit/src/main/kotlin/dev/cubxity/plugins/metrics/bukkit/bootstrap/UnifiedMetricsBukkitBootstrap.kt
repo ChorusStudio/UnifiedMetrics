@@ -34,7 +34,7 @@ class UnifiedMetricsBukkitBootstrap : JavaPlugin(), UnifiedMetricsBootstrap {
         get() = PlatformType.Bukkit
 
     override val version: String
-        get() = description.version
+        get() = pluginMeta.version
 
     override val serverBrand: String
         get() = server.name

@@ -2,10 +2,9 @@
     "required": true,
     "minVersion": "0.8",
     "package": "dev.cubxity.plugins.metrics.fabric.mixins",
-    "compatibilityLevel": "JAVA_8",
+    "compatibilityLevel": "JAVA_21",
     "mixins": [
-        "ServerPlayNetworkHandlerMixin",
-        "ServerQueryNetworkHandlerMixin",
-        "MinecraftServerMixin"
+        "ServerGamePacketListenerImplMixin",
+        "ServerStatusPacketListenerImplMixin"
     ]
 }

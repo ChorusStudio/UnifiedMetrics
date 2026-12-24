@@ -15,11 +15,20 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-package dev.cubxity.plugins.metrics.minestom.metric.world
+package dev.cubxity.plugins.metrics.fabric.mixins;
 
-import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
-import dev.cubxity.plugins.metrics.api.metric.collector.Collector
+import dev.cubxity.plugins.metrics.fabric.events.ChatEvent;
+import net.minecraft.network.protocol.game.ServerboundChatPacket;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-class WorldCollection : CollectorCollection {
-    override val collectors: List<Collector> = listOf(WorldCollector())
+@Mixin(ServerGamePacketListenerImpl.class)
+public class ServerGamePacketListenerImplMixin {
+    @Inject(method = "handleChat", at = @At("HEAD"))
+    private void onHandleChat(ServerboundChatPacket packet, CallbackInfo ci) {
+        ChatEvent.Companion.getEvent().invoker().onChat();
+    }
 }

@@ -20,10 +20,8 @@ package dev.cubxity.plugins.metrics.api.platform
 sealed class PlatformType(val name: String) {
     // Server implementations
     object Bukkit : PlatformType("Bukkit")
-    object Minestom : PlatformType("Minestom")
     object Fabric : PlatformType("Fabric")
 
     // Proxies
     object Velocity : PlatformType("Velocity")
-    object BungeeCord : PlatformType("BungeeCord")
 }

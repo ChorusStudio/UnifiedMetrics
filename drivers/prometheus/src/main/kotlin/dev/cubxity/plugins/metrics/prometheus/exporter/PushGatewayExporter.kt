@@ -24,7 +24,7 @@ import dev.cubxity.plugins.metrics.prometheus.config.AuthenticationScheme
 import io.prometheus.client.exporter.BasicAuthHttpConnectionFactory
 import io.prometheus.client.exporter.PushGateway
 import kotlinx.coroutines.*
-import java.net.URL
+import java.net.URI
 import kotlin.math.max
 import kotlin.system.measureTimeMillis
 
@@ -40,7 +40,7 @@ class PushGatewayExporter(
     override fun initialize() {
         val config = driver.config.pushGateway
 
-        gateway = PushGateway(URL(config.url)).apply {
+        gateway = PushGateway(URI(config.url).toURL()).apply {
             with(config.authentication) {
                 if (scheme == AuthenticationScheme.Basic) {
                     setConnectionFactory(BasicAuthHttpConnectionFactory(username, password))

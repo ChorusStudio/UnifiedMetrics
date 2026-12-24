@@ -17,19 +17,18 @@
 
 package dev.cubxity.plugins.metrics.fabric.mixins;
 
-import dev.cubxity.plugins.metrics.fabric.events.ChatEvent;
-import net.minecraft.server.network.ServerPlayNetworkHandler;
+import dev.cubxity.plugins.metrics.fabric.events.PingEvent;
+import net.minecraft.network.protocol.status.ServerboundStatusRequestPacket;
+import net.minecraft.server.network.ServerStatusPacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ServerPlayNetworkHandler.class)
-public class ServerPlayNetworkHandlerMixin {
-
-    @Inject(method = "handleMessage", at = @At("HEAD"))
-    private void onHandleMessage(CallbackInfo ci) {
-        ChatEvent.Companion.getEvent().invoker().onChat();
+@Mixin(ServerStatusPacketListenerImpl.class)
+public class ServerStatusPacketListenerImplMixin {
+    @Inject(method = "handleStatusRequest", at = @At("HEAD"))
+    private void handleStatusRequest(ServerboundStatusRequestPacket packet, CallbackInfo ci) {
+        PingEvent.Companion.getEvent().invoker().onPing();
     }
-
 }

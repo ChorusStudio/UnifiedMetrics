@@ -16,7 +16,7 @@ Click [here](https://unifiedmetrics-demo.cubxity.dev) for live preview!
 
 - **Platform-agnostic & compatible with popular platforms**. Get the same metrics and features on any supported
   platform.
-- **Monitor your server in real-time** with Prometheus/InfluxDB and provided Grafana dashboards.
+- **Monitor your server in real-time** with Prometheus and provided Grafana dashboards.
 - **High performance** metric collection. Low to none performance impact on the server's performance.
 - **Free and open-source**. The code is free and open for anyone to audit and contribute to.
 
@@ -24,16 +24,13 @@ Click [here](https://unifiedmetrics-demo.cubxity.dev) for live preview!
 
 **Server:**
 
-- 1.8+ Spigot servers *(includes Spigot-based forks)*
-- 1.16+ Fabric servers
-- Minestom
+- 1.21.11 Paper/Spigot servers *(includes Paper-based forks)*
+- 1.21.11 Fabric servers
 - Velocity
-- BungeeCord
 
 **Metrics:**
 
 - Prometheus
-- InfluxDB
 
 ## Getting started
 
@@ -52,8 +49,8 @@ Read the [wiki](https://docs.cubxity.dev/docs/unifiedmetrics/intro) for instruct
 | systemThread  | Current, daemon, started, and peak thread count | All              | true    |
 | events        | Login, join, quit, chat, and ping event counter | All              | true    |
 | server        | Plugins count and player counts                 | All              | true    |
-| tick          | Tick duration histogram                         | Bukkit, Minestom | true    |
-| world         | World entities, players, and chunks count       | Bukkit, Minestom | true    |
+| tick          | Tick duration histogram                         | Bukkit, Fabric   | true    |
+| world         | World entities, players, and chunks count       | Bukkit, Fabric   | true    |
 
 </details>
 
@@ -79,7 +76,7 @@ and [YourKit YouMonitor](https://www.yourkit.com/youmonitor/).
 
 **Requirements:**
 
-- JDK 8+ (16+ for Fabric, 17+ for Minestom)
+- JDK 21+ (25+ for Velocity)
 - Git (Optional)
 
 To build UnifiedMetrics, you need to obtain the source code first. You can download the source from GitHub or use the
@@ -92,15 +89,13 @@ $ git clone https://github.com/Cubxity/UnifiedMetrics && cd UnifiedMetrics
 Open a terminal in the cloned directory and run the following command. The following command will build all subprojects.
 
 ```bash
-$ ./gradlew assemble -x signArchives
+$ ./gradlew assemble
 ```
-
-> `-x signArchives` is required to skip signing, unless you have signing set up
 
 To build a specific subproject, you can prefix it with the subproject path. For example:
 
 ```bash
-$ ./gradlew :unifiedmetrics-platform-bukkit:assemble -x signArchives
+$ ./gradlew :unifiedmetrics-platform-bukkit:assemble
 ```
 
 The output artifacts can be found in `subproject/build/libs`.
@@ -113,10 +108,6 @@ The output artifacts can be found in `subproject/build/libs`.
 
 <details> 
   <summary>Instructions (click to show)</summary>
-
-### Examples
-
-Example plugins can be found under [examples](examples) directory.
 
 ### Gradle (Kotlin)
 

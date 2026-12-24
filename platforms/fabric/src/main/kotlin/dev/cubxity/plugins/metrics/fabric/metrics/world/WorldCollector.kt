@@ -25,14 +25,14 @@ import dev.cubxity.plugins.metrics.fabric.bootstrap.UnifiedMetricsFabricBootstra
 
 class WorldCollector(private val bootstrap: UnifiedMetricsFabricBootstrap) : Collector {
     override fun collect(): List<Metric> {
-        val worlds = bootstrap.server.worlds
-        val samples = ArrayList<Metric>(worlds.count() * 3)
+        val levels = bootstrap.server.allLevels
+        val samples = ArrayList<Metric>(levels.count() * 3)
 
-        worlds.forEach { world ->
-            val tags = mapOf("world" to world.registryKey.value.toString())
-            samples.add(GaugeMetric(Metrics.Server.WorldEntitiesCount, tags, world.iterateEntities().count()))
-            samples.add(GaugeMetric(Metrics.Server.WorldPlayersCount, tags, world.players.size))
-            samples.add(GaugeMetric(Metrics.Server.WorldLoadedChunks, tags, world.chunkManager.loadedChunkCount))
+        levels.forEach { world ->
+            val tags = mapOf("world" to world.dimension().identifier().toString())
+            samples.add(GaugeMetric(Metrics.Server.WorldEntitiesCount, tags, world.allEntities.count()))
+            samples.add(GaugeMetric(Metrics.Server.WorldPlayersCount, tags, world.players().size))
+            samples.add(GaugeMetric(Metrics.Server.WorldLoadedChunks, tags, world.chunkSource.loadedChunksCount))
         }
 
         return samples

@@ -16,37 +16,35 @@
  */
 
 plugins {
-    id("com.github.johnrengelman.shadow")
-}
-
-repositories {
-    maven("https://repo.papermc.io/repository/maven-public/")
+    alias(libs.plugins.shadow)
 }
 
 dependencies {
     api(project(":unifiedmetrics-core"))
-    compileOnly("com.destroystokyo.paper", "paper-api", "1.16.5-R0.1-SNAPSHOT")
+    compileOnly(libs.paper.api)
 }
 
 tasks {
     shadowJar {
         archiveClassifier.set("")
-        relocate("retrofit2", "dev.cubxity.plugins.metrics.libs.retrofit2")
-        relocate("com.charleskorn", "dev.cubxity.plugins.metrics.libs.com.charleskorn")
-        relocate("com.influxdb", "dev.cubxity.plugins.metrics.libs.com.influxdb")
-        relocate("okhttp", "dev.cubxity.plugins.metrics.libs.okhttp")
-        relocate("okio", "dev.cubxity.plugins.metrics.libs.okio")
-        relocate("io.prometheus", "dev.cubxity.plugins.metrics.libs.io.prometheus")
-
-        manifest {
-            attributes(mapOf("paperweight-mappings-namespace" to "mojang"))
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        filesMatching("META-INF/*.kotlin_module") {
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
         }
+        relocate("com.charleskorn", "dev.cubxity.plugins.metrics.libs.com.charleskorn")
+        relocate("io.prometheus", "dev.cubxity.plugins.metrics.libs.io.prometheus")
+    }
+    jar {
+        archiveClassifier.set("plain")
+    }
+    assemble {
+        dependsOn(shadowJar)
     }
     processResources {
+        val pluginVersion = project.version.toString()
+        inputs.property("version", pluginVersion)
         filesMatching("plugin.yml") {
-            expand(
-                "version" to project.version
-            )
+            expand("version" to pluginVersion)
         }
     }
 }

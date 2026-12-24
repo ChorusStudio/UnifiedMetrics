@@ -18,7 +18,6 @@
 package dev.cubxity.plugins.metrics.common.api
 
 import com.charleskorn.kaml.Yaml
-import com.charleskorn.kaml.YamlConfiguration
 import dev.cubxity.plugins.metrics.api.metric.MetricsDriver
 import dev.cubxity.plugins.metrics.api.metric.MetricsDriverFactory
 import dev.cubxity.plugins.metrics.api.metric.MetricsManager
@@ -33,7 +32,9 @@ import java.nio.file.Files
 import kotlin.system.measureTimeMillis
 
 class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsManager {
-    private val yaml = Yaml(configuration = YamlConfiguration(strictMode = false))
+    private val yaml = Yaml {
+        strictMode = false
+    }
     private val driverDirectory = plugin.bootstrap.configDirectory.resolve("driver")
 
     private val metricDrivers: MutableMap<String, MetricsDriverFactory<Any>> = HashMap()

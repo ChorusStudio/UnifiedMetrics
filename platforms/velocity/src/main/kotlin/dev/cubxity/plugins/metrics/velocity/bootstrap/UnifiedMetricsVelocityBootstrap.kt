@@ -18,7 +18,6 @@
 package dev.cubxity.plugins.metrics.velocity.bootstrap
 
 import com.google.inject.Inject
-import com.velocitypowered.api.event.PostOrder
 import com.velocitypowered.api.event.Subscribe
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent
@@ -66,12 +65,12 @@ class UnifiedMetricsVelocityBootstrap @Inject constructor(
 
     override val dispatcher: CoroutineDispatcher = CurrentThreadDispatcher
 
-    @Subscribe(order = PostOrder.FIRST)
+    @Subscribe(priority = Short.MAX_VALUE)
     fun onEnable(event: ProxyInitializeEvent) {
         plugin.enable()
     }
 
-    @Subscribe(order = PostOrder.LAST)
+    @Subscribe(priority = Short.MIN_VALUE)
     fun onDisable(event: ProxyShutdownEvent) {
         plugin.disable()
     }

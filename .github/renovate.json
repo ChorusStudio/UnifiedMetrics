@@ -17,15 +17,15 @@
     },
     {
       "matchPackageNames": [
-        "net.fabricmc:yarn"
+        "net.fabricmc.fabric-api:fabric-api"
       ],
-      "enabled": false
+      "allowedVersions": "/^[^\\+]+\\+1\\.21\\.11$/"
     },
     {
       "matchPackageNames": [
-        "net.fabricmc.fabric-api:fabric-api"
+        "io.papermc.paper:paper-api"
       ],
-      "allowedVersions": "/^[^\\+]+\\+1\\.17$/"
+      "allowedVersions": "/^1\\.21\\.11/"
     }
   ]
 }

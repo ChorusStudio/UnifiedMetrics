@@ -18,7 +18,6 @@
 package dev.cubxity.plugins.metrics.common.plugin
 
 import com.charleskorn.kaml.Yaml
-import com.charleskorn.kaml.YamlConfiguration
 import dev.cubxity.plugins.metrics.api.UnifiedMetrics
 import dev.cubxity.plugins.metrics.api.UnifiedMetricsProvider
 import dev.cubxity.plugins.metrics.common.api.UnifiedMetricsApiProvider
@@ -32,7 +31,9 @@ import kotlinx.serialization.encodeToString
 import java.nio.file.Files
 
 abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
-    private val yaml = Yaml(configuration = YamlConfiguration(strictMode = false))
+    private val yaml = Yaml {
+        strictMode = false
+    }
 
     private var _config: UnifiedMetricsConfig? = null
     private var _apiProvider: UnifiedMetricsApiProvider? = null

@@ -21,10 +21,11 @@ import dev.cubxity.plugins.metrics.api.metric.collector.Collector
 import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
 import dev.cubxity.plugins.metrics.api.metric.collector.Histogram
 import dev.cubxity.plugins.metrics.api.metric.collector.MILLISECONDS_PER_SECOND
+import dev.cubxity.plugins.metrics.api.metric.collector.NANOSECONDS_PER_MILLISECOND
 import dev.cubxity.plugins.metrics.api.metric.store.VolatileDoubleStore
 import dev.cubxity.plugins.metrics.api.metric.store.VolatileLongStore
 import dev.cubxity.plugins.metrics.common.metric.Metrics
-import dev.cubxity.plugins.metrics.fabric.events.TickEvent
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 
 class TickCollection : CollectorCollection {
     private val tickDuration = Histogram(
@@ -35,10 +36,15 @@ class TickCollection : CollectorCollection {
 
     override val collectors: List<Collector> = listOf(tickDuration)
 
+    @Volatile
+    private var lastTick = 0L
 
     override fun initialize() {
-        TickEvent.event.register { duration ->
-            onTick(duration / MILLISECONDS_PER_SECOND)
+        ServerTickEvents.START_SERVER_TICK.register {
+            lastTick = System.nanoTime()
+        }
+        ServerTickEvents.END_SERVER_TICK.register {
+            onTick((System.nanoTime() - lastTick) / NANOSECONDS_PER_MILLISECOND / MILLISECONDS_PER_SECOND)
         }
     }
 

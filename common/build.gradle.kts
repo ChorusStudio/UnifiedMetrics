@@ -15,9 +15,11 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-apply(plugin = "kotlinx-serialization")
+plugins {
+    alias(libs.plugins.kotlin.serialization)
+}
 
 dependencies {
     api(project(":unifiedmetrics-api"))
-    implementation("com.charleskorn.kaml:kaml:0.76.0")
+    implementation(libs.kotaml)
 }

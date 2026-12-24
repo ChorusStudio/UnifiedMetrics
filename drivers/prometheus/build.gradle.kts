@@ -15,10 +15,12 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-apply(plugin = "kotlinx-serialization")
+plugins {
+    alias(libs.plugins.kotlin.serialization)
+}
 
 dependencies {
     compileOnly(project(":unifiedmetrics-api"))
-    api("io.prometheus:simpleclient_httpserver:0.16.0")
-    api("io.prometheus:simpleclient_pushgateway:0.16.0")
+    api(libs.prometheus.httpserver)
+    api(libs.prometheus.pushgateway)
 }

@@ -17,6 +17,5 @@
 
 dependencies {
     api(project(":unifiedmetrics-common"))
-    implementation(project(":unifiedmetrics-driver-influx"))
     implementation(project(":unifiedmetrics-driver-prometheus"))
 }
