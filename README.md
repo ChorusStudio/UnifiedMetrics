@@ -1,45 +1,42 @@
 ![UnifiedMetrics](.github/assets/banner.png)
 
-[![License](https://img.shields.io/github/license/Cubxity/UnifiedMetrics?style=flat-square)](COPYING.LESSER)
-[![Workflow Status](https://img.shields.io/github/workflow/status/Cubxity/UnifiedMetrics/gradle-preview-ci/master?style=flat-square)](https://github.com/Cubxity/UnifiedMetrics/actions)
-[![Maven Central](https://img.shields.io/maven-central/v/dev.cubxity.plugins/unifiedmetrics-api?color=green&style=flat-square)](https://search.maven.org/search?q=g:dev.cubxity.plugins%20a:unifiedmetrics-api)
-[![Discord](https://img.shields.io/badge/join-discord-blue?style=flat-square)](https://discord.gg/kDDhqJmPpA)
+[![License](https://img.shields.io/github/license/ChorusStudio/UnifiedMetrics?style=flat-square)](COPYING.LESSER)
+[![Workflow Status](https://github.com/ChorusStudio/UnifiedMetrics/actions/workflows/preview.yml/badge.svg)](https://github.com/ChorusStudio/UnifiedMetrics/actions/workflows/preview.yml)
 
-UnifiedMetrics is a fully-featured free and open-source metrics collection plugin for Minecraft servers. This project is
-licensed under [GNU LGPLv3](COPYING.LESSER).
+UnifiedMetrics collects Minecraft server metrics and exposes them to Prometheus.
 
-[![Grafana Dashboard](.github/assets/grafana.png)](https://unifiedmetrics-demo.cubxity.dev)
-*Dashboard [included](https://docs.cubxity.dev/docs/unifiedmetrics/guides/grafana) out-of-box!*
-Click [here](https://unifiedmetrics-demo.cubxity.dev) for live preview!
-
-## Features
-
-- **Platform-agnostic & compatible with popular platforms**. Get the same metrics and features on any supported
-  platform.
-- **Monitor your server in real-time** with Prometheus and provided Grafana dashboards.
-- **High performance** metric collection. Low to none performance impact on the server's performance.
-- **Free and open-source**. The code is free and open for anyone to audit and contribute to.
+This repository is a fork of [Cubxity/UnifiedMetrics](https://github.com/Cubxity/UnifiedMetrics). It is licensed under [GNU LGPLv3](COPYING.LESSER).
 
 ## Compatibility
 
-**Server:**
-
-- 1.21.11 Paper/Spigot servers *(includes Paper-based forks)*
-- 1.21.11 Fabric servers
+- Minecraft 1.21.11 Paper/Spigot, including Paper forks
+- Minecraft 1.21.11 Fabric
 - Velocity
+- Java 25+
 
-**Metrics:**
+Fabric also needs Fabric API and fabric-language-kotlin. `database-config-lib` is recommended for YAML config.
 
-- Prometheus
+## Install
 
-## Getting started
+Build the platform jar, then put it in:
 
-Read the [wiki](https://docs.cubxity.dev/docs/unifiedmetrics/intro) for instructions on how to get started.
+- Bukkit/Paper: `plugins/`
+- Velocity: `plugins/`
+- Fabric: `mods/`
+
+Use `unifiedmetrics-bukkit`, `unifiedmetrics-velocity`, or `unifiedmetrics-fabric`. For Bukkit and Velocity, load the jar without the `-plain` suffix.
+
+On first start the plugin writes `config.yml` and `driver/prometheus.yml` under:
+
+- Bukkit/Paper: `plugins/UnifiedMetrics/`
+- Velocity: `plugins/unifiedmetrics/`
+- Fabric: `config/unifiedmetrics/`
+
+`server.name` defaults to `global`. The environment variable `UNIFIEDMETRICS_SERVER_NAME` overrides it.
+
+The Prometheus HTTP exporter listens on `0.0.0.0:9100` by default and serves `/metrics`. `driver/prometheus.yml` can switch the driver to push gateway mode.
 
 ## Metrics
-
-<details> 
-  <summary>Table of metrics (click to show)</summary>
 
 | Collector     | Description                                     | Platform         | Default |
 | ------------- | ----------------------------------------------- | ---------------- | ------- |
@@ -47,96 +44,39 @@ Read the [wiki](https://docs.cubxity.dev/docs/unifiedmetrics/intro) for instruct
 | systemMemory  | Memory used, committed, max and init            | All              | true    |
 | systemProcess | CPU load, seconds, and process start time       | All              | true    |
 | systemThread  | Current, daemon, started, and peak thread count | All              | true    |
-| events        | Login, join, quit, chat, and ping event counter | All              | true    |
+| events        | Login, join, quit, and chat event counter       | All              | true    |
 | server        | Plugins count and player counts                 | All              | true    |
+| ping          | Average, min, and max player latency            | All              | true    |
 | tick          | Tick duration histogram                         | Bukkit, Fabric   | true    |
 | world         | World entities, players, and chunks count       | Bukkit, Fabric   | true    |
 
-</details>
-
-## Special Thanks
-
-[Bloom Host](https://billing.bloom.host/aff.php?aff=9) has kindly provided UnifiedMetrics with development servers.
-Bloom has server splitting built-in, which makes it extremely easy to build your monitoring stack. Get high performance
-servers at Bloom by using [this link](https://billing.bloom.host/aff.php?aff=9).
-
-[![Bloom logo](https://bloom.host/banner.gif)](https://billing.bloom.host/aff.php?aff=9)
-
-YourKit supports open source projects with innovative and intelligent tools for monitoring and profiling Java and .NET
-applications. YourKit is the creator of [YourKit Java Profiler](https://www.yourkit.com/java/profiler/),
-[YourKit .NET Profiler](https://www.yourkit.com/.net/profiler/),
-and [YourKit YouMonitor](https://www.yourkit.com/youmonitor/).
-
-[![YourKit Logo](https://www.yourkit.com/images/yklogo.png)](https://www.yourkit.com/)
+Collectors can be turned off under `metrics.collectors` in `config.yml`.
 
 ## Building from source
 
-<details> 
-  <summary>Instructions (click to show)</summary>
-
-**Requirements:**
-
-- JDK 25+
-- Git (Optional)
-
-To build UnifiedMetrics, you need to obtain the source code first. You can download the source from GitHub or use the
-Git CLI.
+Requirements: JDK 25+.
 
 ```bash
-$ git clone https://github.com/Cubxity/UnifiedMetrics && cd UnifiedMetrics
+git clone https://github.com/ChorusStudio/UnifiedMetrics && cd UnifiedMetrics
+./gradlew assemble
 ```
 
-Open a terminal in the cloned directory and run the following command. The following command will build all subprojects.
+To build one platform:
 
 ```bash
-$ ./gradlew assemble
+./gradlew :bukkit:assemble
 ```
 
-To build a specific subproject, you can prefix it with the subproject path. For example:
-
-```bash
-$ ./gradlew :bukkit:assemble
-```
-
-The output artifacts can be found in `subproject/build/libs`.
-</details>
+Jars are written to `<module>/build/libs`.
 
 ## API
 
-[![Maven Central](https://img.shields.io/maven-central/v/dev.cubxity.plugins/unifiedmetrics-api?color=green&style=flat-square)](https://search.maven.org/search?q=g:dev.cubxity.plugins%20a:unifiedmetrics-api)
-![Sonatype Nexus (Snapshots)](https://img.shields.io/nexus/s/dev.cubxity.plugins/unifiedmetrics-api?color=yellow&label=snapshots&server=https%3A%2F%2Fs01.oss.sonatype.org&style=flat-square)
-
-<details> 
-  <summary>Instructions (click to show)</summary>
-
-### Gradle (Kotlin)
-
-```kotlin
-repositories {
-    mavenCentral()
-
-    // Snapshots repository (only required for -SNAPSHOT versions)
-    maven("https://s01.oss.sonatype.org/content/repositories/snapshots/")
-}
-```
-
-```kotlin
-dependencies {
-    // Replace this with the desired version
-    compileOnly("dev.cubxity.plugins", "unifiedmetrics-api", "0.3.6")
-}
-```
-
-### Usage
-
-Add `:api` as a dependency (compileOnly/provided). Prefer using platform's service manager if possible.
+Other plugins can compile against the `api` module. After UnifiedMetrics has loaded:
 
 ```kotlin
 import dev.cubxity.plugins.metrics.api.UnifiedMetricsProvider
 
-/* ... */
-
 val api = UnifiedMetricsProvider.get()
 ```
 
-</details>
+Register extra collectors with `api.metricsManager.registerCollection(...)`.
