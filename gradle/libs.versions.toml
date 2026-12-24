@@ -21,8 +21,6 @@ paper = "1.21.11-R0.1-SNAPSHOT"
 velocity = "4.4.1"
 
 kotaml = "0.114.0"
-snakeyaml-engine = "5.0.0"
-okio = "3.18.2"
 prometheus = "0.16.0"
 slf4j = "2.0.20"
 
@@ -50,8 +48,6 @@ kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-c
 kotlinx-serialization-core = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
 
 kotaml = { module = "io.heapy.kotaml:kotaml", version.ref = "kotaml" }
-snakeyaml-engine = { module = "it.krzeminski:snakeyaml-engine-kmp", version.ref = "snakeyaml-engine" }
-okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
 
 prometheus-simpleclient = { module = "io.prometheus:simpleclient", version.ref = "prometheus" }
 prometheus-simpleclient-common = { module = "io.prometheus:simpleclient_common", version.ref = "prometheus" }

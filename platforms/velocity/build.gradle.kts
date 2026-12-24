@@ -23,7 +23,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":unifiedmetrics-core"))
+    api(project(":unifiedmetrics-common"))
     compileOnly(libs.velocity.api)
 }
 

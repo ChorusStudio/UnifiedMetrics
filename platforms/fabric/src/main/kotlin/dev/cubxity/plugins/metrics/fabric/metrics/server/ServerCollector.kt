@@ -24,7 +24,7 @@ import dev.cubxity.plugins.metrics.common.metric.Metrics
 import dev.cubxity.plugins.metrics.fabric.bootstrap.UnifiedMetricsFabricBootstrap
 import net.fabricmc.loader.api.FabricLoader
 
-class ServerCollector(private val bootstrap: UnifiedMetricsFabricBootstrap): Collector {
+class ServerCollector(private val bootstrap: UnifiedMetricsFabricBootstrap) : Collector {
     override fun collect(): List<Metric> {
         val server = bootstrap.server
         return listOf(

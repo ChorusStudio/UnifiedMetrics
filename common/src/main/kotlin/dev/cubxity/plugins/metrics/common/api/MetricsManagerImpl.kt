@@ -17,7 +17,6 @@
 
 package dev.cubxity.plugins.metrics.common.api
 
-import com.charleskorn.kaml.Yaml
 import dev.cubxity.plugins.metrics.api.metric.MetricsDriver
 import dev.cubxity.plugins.metrics.api.metric.MetricsDriverFactory
 import dev.cubxity.plugins.metrics.api.metric.MetricsManager
@@ -25,6 +24,7 @@ import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
 import dev.cubxity.plugins.metrics.api.metric.collector.collect
 import dev.cubxity.plugins.metrics.api.metric.data.Metric
 import dev.cubxity.plugins.metrics.api.util.fastForEach
+import dev.cubxity.plugins.metrics.common.config.yaml
 import dev.cubxity.plugins.metrics.common.plugin.UnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.common.plugin.dispatcher.CurrentThreadDispatcher
 import kotlinx.coroutines.withContext
@@ -32,9 +32,6 @@ import java.nio.file.Files
 import kotlin.system.measureTimeMillis
 
 class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsManager {
-    private val yaml = Yaml {
-        strictMode = false
-    }
     private val driverDirectory = plugin.bootstrap.configDirectory.resolve("driver")
 
     private val metricDrivers: MutableMap<String, MetricsDriverFactory<Any>> = HashMap()
@@ -52,7 +49,7 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
 
         Files.createDirectories(driverDirectory)
 
-        if (factory !== null) {
+        if (factory != null) {
             initializeDriver(driverName, factory)
         } else {
             plugin.bootstrap.logger.warn("Driver '$driverName' not found. Metrics will be enabled when the driver is loaded.")
@@ -81,7 +78,7 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
     override fun registerDriver(name: String, factory: MetricsDriverFactory<out Any>) {
         metricDrivers[name] = factory as MetricsDriverFactory<Any>
 
-        if (shouldInitialize && driver === null) {
+        if (shouldInitialize && driver == null) {
             if (name == plugin.config.metrics.driver) {
                 initializeDriver(name, factory)
             }
@@ -131,9 +128,10 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
                 val file = driverDirectory.toFile().resolve("$name.yml")
 
                 val serializer = factory.configSerializer
-                val config = when {
-                    file.exists() -> yaml.decodeFromString(serializer, file.readText())
-                    else -> factory.defaultConfig
+                val config = if (file.exists()) {
+                    yaml.decodeFromString(serializer, file.readText())
+                } else {
+                    factory.defaultConfig
                 }
 
                 try {

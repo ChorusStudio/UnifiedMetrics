@@ -15,7 +15,10 @@
  *     along with UnifiedMetrics.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-dependencies {
-    api(project(":unifiedmetrics-common"))
-    implementation(project(":unifiedmetrics-driver-prometheus"))
+package dev.cubxity.plugins.metrics.common.config
+
+import com.charleskorn.kaml.Yaml
+
+internal val yaml = Yaml {
+    strictMode = false
 }

@@ -17,24 +17,21 @@
 
 package dev.cubxity.plugins.metrics.common.plugin
 
-import com.charleskorn.kaml.Yaml
 import dev.cubxity.plugins.metrics.api.UnifiedMetrics
 import dev.cubxity.plugins.metrics.api.UnifiedMetricsProvider
 import dev.cubxity.plugins.metrics.common.api.UnifiedMetricsApiProvider
 import dev.cubxity.plugins.metrics.common.config.UnifiedMetricsConfig
+import dev.cubxity.plugins.metrics.common.config.yaml
 import dev.cubxity.plugins.metrics.common.metric.system.gc.GCCollection
 import dev.cubxity.plugins.metrics.common.metric.system.memory.MemoryCollection
 import dev.cubxity.plugins.metrics.common.metric.system.process.ProcessCollection
 import dev.cubxity.plugins.metrics.common.metric.system.thread.ThreadCollection
+import dev.cubxity.plugins.metrics.prometheus.PrometheusMetricsDriverFactory
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import java.nio.file.Files
 
 abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
-    private val yaml = Yaml {
-        strictMode = false
-    }
-
     private var _config: UnifiedMetricsConfig? = null
     private var _apiProvider: UnifiedMetricsApiProvider? = null
 
@@ -44,7 +41,7 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
     override val apiProvider: UnifiedMetricsApiProvider
         get() = _apiProvider ?: error("The UnifiedMetrics plugin is not loaded.")
 
-    open fun enable() {
+    fun enable() {
         Files.createDirectories(bootstrap.dataDirectory)
         Files.createDirectories(bootstrap.configDirectory)
 
@@ -61,13 +58,13 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
         registerPlatformService(apiProvider)
 
         if (config.metrics.enabled) {
-            registerMetricsDrivers()
+            apiProvider.metricsManager.registerDriver("prometheus", PrometheusMetricsDriverFactory)
             registerPlatformMetrics()
             apiProvider.metricsManager.initialize()
         }
     }
 
-    open fun disable() {
+    fun disable() {
         if (config.metrics.enabled) {
             apiProvider.metricsManager.dispose()
         }
@@ -76,10 +73,7 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
         _apiProvider = null
     }
 
-    abstract fun registerPlatformService(api: UnifiedMetrics)
-
-    open fun registerMetricsDrivers() {
-
+    open fun registerPlatformService(api: UnifiedMetrics) {
     }
 
     open fun registerPlatformMetrics() {
@@ -96,10 +90,7 @@ abstract class AbstractUnifiedMetricsPlugin : UnifiedMetricsPlugin {
     private fun loadConfig(): UnifiedMetricsConfig {
         val file = bootstrap.configDirectory.toFile().resolve("config.yml")
 
-        return when {
-            file.exists() -> yaml.decodeFromString(file.readText())
-            else -> UnifiedMetricsConfig()
-        }
+        return if (file.exists()) yaml.decodeFromString(file.readText()) else UnifiedMetricsConfig()
     }
 
     private fun saveConfig() {

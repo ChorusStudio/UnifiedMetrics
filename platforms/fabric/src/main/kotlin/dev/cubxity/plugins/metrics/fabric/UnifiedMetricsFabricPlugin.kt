@@ -17,8 +17,7 @@
 
 package dev.cubxity.plugins.metrics.fabric
 
-import dev.cubxity.plugins.metrics.api.UnifiedMetrics
-import dev.cubxity.plugins.metrics.core.plugin.CoreUnifiedMetricsPlugin
+import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.fabric.bootstrap.UnifiedMetricsFabricBootstrap
 import dev.cubxity.plugins.metrics.fabric.metrics.events.EventsCollection
 import dev.cubxity.plugins.metrics.fabric.metrics.server.ServerCollection
@@ -27,12 +26,7 @@ import dev.cubxity.plugins.metrics.fabric.metrics.world.WorldCollection
 
 class UnifiedMetricsFabricPlugin(
     override val bootstrap: UnifiedMetricsFabricBootstrap
-): CoreUnifiedMetricsPlugin() {
-
-    override fun registerPlatformService(api: UnifiedMetrics) {
-
-    }
-
+) : AbstractUnifiedMetricsPlugin() {
     override fun registerPlatformMetrics() {
         super.registerPlatformMetrics()
 

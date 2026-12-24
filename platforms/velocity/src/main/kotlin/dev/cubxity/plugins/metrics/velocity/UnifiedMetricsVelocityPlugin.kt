@@ -17,19 +17,14 @@
 
 package dev.cubxity.plugins.metrics.velocity
 
-import dev.cubxity.plugins.metrics.api.UnifiedMetrics
-import dev.cubxity.plugins.metrics.core.plugin.CoreUnifiedMetricsPlugin
+import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap
 import dev.cubxity.plugins.metrics.velocity.metric.events.EventsCollection
 import dev.cubxity.plugins.metrics.velocity.metric.server.ServerCollection
 
 class UnifiedMetricsVelocityPlugin(
     override val bootstrap: UnifiedMetricsVelocityBootstrap
-) : CoreUnifiedMetricsPlugin() {
-    override fun registerPlatformService(api: UnifiedMetrics) {
-        // Velocity doesn't have a service manager
-    }
-
+) : AbstractUnifiedMetricsPlugin() {
     override fun registerPlatformMetrics() {
         super.registerPlatformMetrics()
 

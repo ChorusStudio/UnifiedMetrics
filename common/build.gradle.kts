@@ -21,5 +21,6 @@ plugins {
 
 dependencies {
     api(project(":unifiedmetrics-api"))
+    implementation(project(":unifiedmetrics-driver-prometheus"))
     implementation(libs.kotaml)
 }

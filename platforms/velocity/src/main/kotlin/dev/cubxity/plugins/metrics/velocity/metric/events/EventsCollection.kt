@@ -26,15 +26,16 @@ import com.velocitypowered.api.event.proxy.ProxyPingEvent
 import dev.cubxity.plugins.metrics.api.metric.collector.Counter
 import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
 import dev.cubxity.plugins.metrics.api.metric.collector.Collector
+import dev.cubxity.plugins.metrics.common.metric.Metrics
 import dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap
 
 @Suppress("UNUSED_PARAMETER")
 class EventsCollection(private val bootstrap: UnifiedMetricsVelocityBootstrap) : CollectorCollection {
-    private val loginCounter = Counter("minecraft_events_login_total")
-    private val joinCounter = Counter("minecraft_events_join_total")
-    private val quitCounter = Counter("minecraft_events_quit_total")
-    private val chatCounter = Counter("minecraft_events_chat_total")
-    private val pingCounter = Counter("minecraft_events_ping_total")
+    private val loginCounter = Counter(Metrics.Events.LOGIN)
+    private val joinCounter = Counter(Metrics.Events.JOIN)
+    private val quitCounter = Counter(Metrics.Events.QUIT)
+    private val chatCounter = Counter(Metrics.Events.CHAT)
+    private val pingCounter = Counter(Metrics.Events.PING)
 
     override val collectors: List<Collector> =
         listOf(loginCounter, joinCounter, quitCounter, chatCounter, pingCounter)
@@ -46,7 +47,6 @@ class EventsCollection(private val bootstrap: UnifiedMetricsVelocityBootstrap) :
     override fun dispose() {
         bootstrap.server.eventManager.unregisterListener(bootstrap, this)
     }
-
 
     @Subscribe
     fun onLogin(event: PreLoginEvent) {

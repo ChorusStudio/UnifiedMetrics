@@ -26,27 +26,26 @@ import net.fabricmc.api.DedicatedServerModInitializer
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.server.MinecraftServer
+import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import java.nio.file.Path
 import kotlin.jvm.optionals.getOrNull
 
 class UnifiedMetricsFabricBootstrap : DedicatedServerModInitializer, UnifiedMetricsBootstrap {
     private val plugin = UnifiedMetricsFabricPlugin(this)
+    private val loader = FabricLoader.getInstance()
     lateinit var server: MinecraftServer
 
     override val type: PlatformType get() = PlatformType.Fabric
 
-    override val version: String = FabricLoader.getInstance()
-        .getModContainer("unifiedmetrics").getOrNull()
+    override val version: String = loader.getModContainer("unifiedmetrics").getOrNull()
         ?.metadata?.version?.friendlyString ?: "<unknown>"
 
     override val serverBrand: String get() = server.serverModName
 
-    override val dataDirectory: Path = FabricLoader.getInstance().configDir.resolve("unifiedmetrics")
+    override val dataDirectory: Path = loader.configDir.resolve("unifiedmetrics")
 
-    override val configDirectory: Path = FabricLoader.getInstance().configDir.resolve("unifiedmetrics")
-
-    override val logger = LoggerFactory.getLogger("UnifiedMetrics")
+    override val logger: Logger = LoggerFactory.getLogger("UnifiedMetrics")
 
     override val dispatcher: CoroutineDispatcher = CurrentThreadDispatcher
 

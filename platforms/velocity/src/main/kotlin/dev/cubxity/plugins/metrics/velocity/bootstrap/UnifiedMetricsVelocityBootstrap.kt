@@ -55,8 +55,6 @@ class UnifiedMetricsVelocityBootstrap @Inject constructor(
 
     override val serverBrand: String get() = server.version.name
 
-    override val configDirectory: Path get() = dataDirectory
-
     override val dispatcher: CoroutineDispatcher = CurrentThreadDispatcher
 
     @Subscribe(priority = Short.MAX_VALUE)

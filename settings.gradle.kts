@@ -36,7 +36,6 @@ rootProject.name = "UnifiedMetrics"
 
 include("unifiedmetrics-api")
 include("unifiedmetrics-common")
-include("unifiedmetrics-core")
 include("unifiedmetrics-platform-bukkit")
 include("unifiedmetrics-platform-velocity")
 include("unifiedmetrics-platform-fabric")
@@ -44,7 +43,6 @@ include("unifiedmetrics-driver-prometheus")
 
 project(":unifiedmetrics-api").projectDir = file("api")
 project(":unifiedmetrics-common").projectDir = file("common")
-project(":unifiedmetrics-core").projectDir = file("core")
 project(":unifiedmetrics-platform-bukkit").projectDir = file("platforms/bukkit")
 project(":unifiedmetrics-platform-velocity").projectDir = file("platforms/velocity")
 project(":unifiedmetrics-platform-fabric").projectDir = file("platforms/fabric")

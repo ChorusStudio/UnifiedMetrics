@@ -24,8 +24,3 @@ dependencies {
     api(libs.kotlinx.serialization.core)
     compileOnlyApi(libs.slf4j)
 }
-
-java {
-    withJavadocJar()
-    withSourcesJar()
-}

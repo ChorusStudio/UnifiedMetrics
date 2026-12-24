@@ -24,14 +24,10 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation(libs.bundles.fabric)
 
-    api(project(":unifiedmetrics-core"))
-    implementation(libs.kotaml)
-    implementation(libs.snakeyaml.engine)
-    implementation(libs.okio)
+    api(project(":unifiedmetrics-common"))
 
     include(project(":unifiedmetrics-api"))
     include(project(":unifiedmetrics-common"))
-    include(project(":unifiedmetrics-core"))
     include(project(":unifiedmetrics-driver-prometheus"))
     include(libs.bundles.fabric.include)
 }

@@ -31,7 +31,7 @@ class BukkitTickReporter(
 
     override fun dispose() {
         val taskId = taskId
-        if (taskId !== null) {
+        if (taskId != null) {
             bootstrap.server.scheduler.cancelTask(taskId)
             this.taskId = null
         }

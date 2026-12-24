@@ -26,7 +26,6 @@ import org.bukkit.plugin.java.JavaPlugin
 import org.slf4j.Logger
 import java.nio.file.Path
 
-@Suppress("MemberVisibilityCanBePrivate")
 class UnifiedMetricsBukkitBootstrap : JavaPlugin(), UnifiedMetricsBootstrap {
     private val plugin = UnifiedMetricsBukkitPlugin(this)
 
@@ -37,8 +36,6 @@ class UnifiedMetricsBukkitBootstrap : JavaPlugin(), UnifiedMetricsBootstrap {
     override val serverBrand: String get() = server.name
 
     override val dataDirectory: Path get() = dataFolder.toPath()
-
-    override val configDirectory: Path get() = dataFolder.toPath()
 
     override val logger: Logger = getSLF4JLogger()
 

@@ -66,7 +66,7 @@ class GCCollection : CollectorCollection {
         ManagementFactory.getGarbageCollectorMXBeans().fastForEach { bean ->
             if (bean is NotificationEmitter) {
                 val monitor = monitors.remove(bean)
-                if (monitor !== null) {
+                if (monitor != null) {
                     bean.removeNotificationListener(monitor)
                 }
             }

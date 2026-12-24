@@ -46,7 +46,7 @@ interface UnifiedMetricsBootstrap {
     /**
      * The plugin's config directory
      */
-    val configDirectory: Path
+    val configDirectory: Path get() = dataDirectory
 
     /**
      * The platform's logger

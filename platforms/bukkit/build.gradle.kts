@@ -20,7 +20,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":unifiedmetrics-core"))
+    api(project(":unifiedmetrics-common"))
     compileOnly(libs.paper.api)
 }
 

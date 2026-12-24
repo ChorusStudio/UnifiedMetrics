@@ -20,15 +20,16 @@ package dev.cubxity.plugins.metrics.velocity.metric.server
 import dev.cubxity.plugins.metrics.api.metric.collector.Collector
 import dev.cubxity.plugins.metrics.api.metric.data.GaugeMetric
 import dev.cubxity.plugins.metrics.api.metric.data.Metric
+import dev.cubxity.plugins.metrics.common.metric.Metrics
 import dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap
 
 class ServerCollector(private val bootstrap: UnifiedMetricsVelocityBootstrap) : Collector {
     override fun collect(): List<Metric> {
         val server = bootstrap.server
         return listOf(
-            GaugeMetric("minecraft_plugins", value = server.pluginManager.plugins.size),
-            GaugeMetric("minecraft_players_count", value = server.playerCount),
-            GaugeMetric("minecraft_players_max", value = server.configuration.showMaxPlayers)
+            GaugeMetric(Metrics.Server.PLUGINS, value = server.pluginManager.plugins.size),
+            GaugeMetric(Metrics.Server.PLAYERS_COUNT, value = server.playerCount),
+            GaugeMetric(Metrics.Server.PLAYERS_MAX, value = server.configuration.showMaxPlayers)
         )
     }
 }
