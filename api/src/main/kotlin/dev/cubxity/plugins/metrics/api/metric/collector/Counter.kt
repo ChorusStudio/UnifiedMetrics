@@ -33,11 +33,9 @@ class Counter(
 ) : Collector {
     private val count = valueStoreFactory.create()
 
-    override fun collect(): List<Metric> {
-        return listOf(
-            CounterMetric(name, labels, count.get())
-        )
-    }
+    override fun collect(): List<Metric> = listOf(
+        CounterMetric(name, labels, count.get()),
+    )
 
     operator fun inc(): Counter = apply {
         count.add(1.0)

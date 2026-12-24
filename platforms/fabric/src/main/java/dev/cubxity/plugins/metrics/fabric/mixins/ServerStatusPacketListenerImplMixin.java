@@ -26,9 +26,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerStatusPacketListenerImpl.class)
-public class ServerStatusPacketListenerImplMixin {
+public abstract class ServerStatusPacketListenerImplMixin {
     @Inject(method = "handleStatusRequest", at = @At("HEAD"))
     private void handleStatusRequest(ServerboundStatusRequestPacket packet, CallbackInfo ci) {
-        PingEvent.Companion.getEvent().invoker().onPing();
+        PingEvent.EVENT.invoker().onPing();
     }
 }

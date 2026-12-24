@@ -27,8 +27,8 @@ import dev.cubxity.plugins.metrics.prometheus.exporter.PushGatewayExporter
 
 class PrometheusMetricsDriver(api: UnifiedMetrics, val config: PrometheusConfig) : MetricsDriver {
     private val exporter: PrometheusExporter =  when (config.mode) {
-        PrometheusMode.Http -> PrometheusHTTPExporter(api, this)
-        PrometheusMode.PushGateway -> PushGatewayExporter(api, this)
+        PrometheusMode.HTTP -> PrometheusHTTPExporter(api, this)
+        PrometheusMode.PUSH_GATEWAY -> PushGatewayExporter(api, this)
     }
 
     override fun initialize() {

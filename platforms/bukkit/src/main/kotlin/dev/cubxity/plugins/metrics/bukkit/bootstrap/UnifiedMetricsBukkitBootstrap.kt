@@ -30,20 +30,15 @@ import java.nio.file.Path
 class UnifiedMetricsBukkitBootstrap : JavaPlugin(), UnifiedMetricsBootstrap {
     private val plugin = UnifiedMetricsBukkitPlugin(this)
 
-    override val type: PlatformType
-        get() = PlatformType.Bukkit
+    override val type: PlatformType get() = PlatformType.Bukkit
 
-    override val version: String
-        get() = pluginMeta.version
+    override val version: String get() = pluginMeta.version
 
-    override val serverBrand: String
-        get() = server.name
+    override val serverBrand: String get() = server.name
 
-    override val dataDirectory: Path
-        get() = dataFolder.toPath()
+    override val dataDirectory: Path get() = dataFolder.toPath()
 
-    override val configDirectory: Path
-        get() = dataFolder.toPath()
+    override val configDirectory: Path get() = dataFolder.toPath()
 
     override val logger = JavaLogger(getLogger())
 

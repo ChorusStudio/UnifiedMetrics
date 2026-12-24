@@ -19,20 +19,20 @@ package dev.cubxity.plugins.metrics.common.metric
 
 object Metrics {
     object Events {
-        const val Login = "minecraft_events_login_total"
-        const val Join = "minecraft_events_join_total"
-        const val Quit = "minecraft_events_quit_total"
-        const val Chat = "minecraft_events_chat_total"
-        const val Ping = "minecraft_events_ping_total"
+        const val LOGIN = "minecraft_events_login_total"
+        const val JOIN = "minecraft_events_join_total"
+        const val QUIT = "minecraft_events_quit_total"
+        const val CHAT = "minecraft_events_chat_total"
+        const val PING = "minecraft_events_ping_total"
     }
 
     object Server {
-        const val Plugins = "minecraft_plugins"
-        const val PlayersCount = "minecraft_players_count"
-        const val PlayersMax = "minecraft_players_max"
-        const val TickDurationSeconds = "minecraft_tick_duration_seconds"
-        const val WorldEntitiesCount = "minecraft_world_entities_count"
-        const val WorldPlayersCount = "minecraft_world_players_count"
-        const val WorldLoadedChunks = "minecraft_world_loaded_chunks"
+        const val PLUGINS = "minecraft_plugins"
+        const val PLAYERS_COUNT = "minecraft_players_count"
+        const val PLAYERS_MAX = "minecraft_players_max"
+        const val TICK_DURATION_SECONDS = "minecraft_tick_duration_seconds"
+        const val WORLD_ENTITIES_COUNT = "minecraft_world_entities_count"
+        const val WORLD_PLAYERS_COUNT = "minecraft_world_players_count"
+        const val WORLD_LOADED_CHUNKS = "minecraft_world_loaded_chunks"
     }
 }

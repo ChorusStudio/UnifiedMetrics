@@ -49,5 +49,4 @@ data class UnifiedMetricsCollectorsConfig(
     val events: Boolean = true
 )
 
-private fun env(name: String, default: String): String =
-    System.getenv("UNIFIEDMETRICS_$name") ?: default
+private fun env(name: String, default: String): String = System.getenv("UNIFIEDMETRICS_$name") ?: default

@@ -25,8 +25,7 @@ object UnifiedMetricsProvider {
     private var instance: UnifiedMetrics? = null
 
     @JvmStatic
-    fun get(): UnifiedMetrics =
-        instance ?: error("The UnifiedMetrics API is not loaded.")
+    fun get(): UnifiedMetrics = instance ?: error("The UnifiedMetrics API is not loaded.")
 
     @JvmStatic
     fun register(instance: UnifiedMetrics) {

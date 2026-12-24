@@ -28,9 +28,9 @@ class ServerCollector(private val bootstrap: UnifiedMetricsFabricBootstrap): Col
     override fun collect(): List<Metric> {
         val server = bootstrap.server
         return listOf(
-            GaugeMetric(Metrics.Server.Plugins, value = FabricLoader.getInstance().allMods.size),
-            GaugeMetric(Metrics.Server.PlayersCount, value = server.playerCount),
-            GaugeMetric(Metrics.Server.PlayersMax, value = server.playerList.maxPlayers)
+            GaugeMetric(Metrics.Server.PLUGINS, value = FabricLoader.getInstance().allMods.size),
+            GaugeMetric(Metrics.Server.PLAYERS_COUNT, value = server.playerCount),
+            GaugeMetric(Metrics.Server.PLAYERS_MAX, value = server.playerList.maxPlayers)
         )
     }
 }

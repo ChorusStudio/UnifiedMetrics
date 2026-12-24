@@ -22,18 +22,15 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class PrometheusConfig(
-    val mode: PrometheusMode = PrometheusMode.Http,
+    val mode: PrometheusMode = PrometheusMode.HTTP,
     val http: PrometheusHttpConfig = PrometheusHttpConfig(),
     val pushGateway: PushGatewayConfig = PushGatewayConfig()
 )
 
 @Serializable
 enum class PrometheusMode {
-    @SerialName("HTTP")
-    Http,
-
-    @SerialName("PUSHGATEWAY")
-    PushGateway
+    HTTP,
+    PUSH_GATEWAY
 }
 
 @Serializable
@@ -53,16 +50,13 @@ data class PushGatewayConfig(
 
 @Serializable
 enum class AuthenticationScheme {
-    @SerialName("NONE")
-    None,
-
-    @SerialName("BASIC")
-    Basic
+    NONE,
+    BASIC
 }
 
 @Serializable
 data class AuthenticationConfig(
-    val scheme: AuthenticationScheme = AuthenticationScheme.None,
+    val scheme: AuthenticationScheme = AuthenticationScheme.NONE,
     val username: String = "username",
     val password: String = "password"
 )

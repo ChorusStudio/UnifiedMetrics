@@ -27,9 +27,9 @@ class ServerCollector(private val bootstrap: UnifiedMetricsBukkitBootstrap) : Co
     override fun collect(): List<Metric> {
         val server = bootstrap.server
         return listOf(
-            GaugeMetric(Metrics.Server.Plugins, value = server.pluginManager.plugins.size),
-            GaugeMetric(Metrics.Server.PlayersCount, value = server.onlinePlayers.size),
-            GaugeMetric(Metrics.Server.PlayersMax, value = server.maxPlayers)
+            GaugeMetric(Metrics.Server.PLUGINS, value = server.pluginManager.plugins.size),
+            GaugeMetric(Metrics.Server.PLAYERS_COUNT, value = server.onlinePlayers.size),
+            GaugeMetric(Metrics.Server.PLAYERS_MAX, value = server.maxPlayers)
         )
     }
 }

@@ -26,9 +26,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ServerGamePacketListenerImpl.class)
-public class ServerGamePacketListenerImplMixin {
+public abstract class ServerGamePacketListenerImplMixin {
     @Inject(method = "handleChat", at = @At("HEAD"))
     private void onHandleChat(ServerboundChatPacket packet, CallbackInfo ci) {
-        ChatEvent.Companion.getEvent().invoker().onChat();
+        ChatEvent.EVENT.invoker().onChat();
     }
 }

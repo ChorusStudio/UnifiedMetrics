@@ -31,11 +31,7 @@ class GaugeMetric(
     labels: Labels = emptyMap(),
     val value: Double
 ) : Metric(name, labels) {
-    constructor(
-        name: String,
-        labels: Labels = emptyMap(),
-        value: Number
-    ) : this(name, labels, value.toDouble())
+    constructor(name: String, labels: Labels = emptyMap(), value: Number) : this(name, labels, value.toDouble())
 }
 
 class CounterMetric(
@@ -43,11 +39,7 @@ class CounterMetric(
     labels: Labels = emptyMap(),
     val value: Double
 ) : Metric(name, labels) {
-    constructor(
-        name: String,
-        labels: Labels = emptyMap(),
-        value: Number
-    ) : this(name, labels, value.toDouble())
+    constructor(name: String, labels: Labels = emptyMap(), value: Number) : this(name, labels, value.toDouble())
 }
 
 class HistogramMetric(

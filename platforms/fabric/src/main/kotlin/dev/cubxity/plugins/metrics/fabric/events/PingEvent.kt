@@ -21,14 +21,12 @@ import net.fabricmc.fabric.api.event.Event
 import net.fabricmc.fabric.api.event.EventFactory
 
 fun interface PingEvent {
-
     fun onPing()
 
     companion object {
-        val event: Event<PingEvent> = EventFactory.createArrayBacked(PingEvent::class.java) { events ->
-            PingEvent {
-                events.forEach(PingEvent::onPing)
-            }
+        @JvmField
+        val EVENT: Event<PingEvent> = EventFactory.createArrayBacked(PingEvent::class.java) { events ->
+            PingEvent { events.forEach(PingEvent::onPing) }
         }
     }
 

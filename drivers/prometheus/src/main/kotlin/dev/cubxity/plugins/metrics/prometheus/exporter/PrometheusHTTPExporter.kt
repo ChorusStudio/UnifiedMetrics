@@ -41,7 +41,7 @@ class PrometheusHTTPExporter(
             .withRegistry(registry)
             .apply {
                 with(driver.config.http.authentication) {
-                    if (scheme == AuthenticationScheme.Basic) {
+                    if (scheme == AuthenticationScheme.BASIC) {
                         withAuthenticator(Authenticator(username, password))
                     }
                 }

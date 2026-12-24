@@ -22,6 +22,5 @@ import dev.cubxity.plugins.metrics.api.platform.Platform
 import dev.cubxity.plugins.metrics.api.platform.PlatformType
 
 class PlatformImpl(private val plugin: UnifiedMetricsPlugin) : Platform {
-    override val type: PlatformType
-        get() = plugin.bootstrap.type
+    override val type: PlatformType get() = plugin.bootstrap.type
 }

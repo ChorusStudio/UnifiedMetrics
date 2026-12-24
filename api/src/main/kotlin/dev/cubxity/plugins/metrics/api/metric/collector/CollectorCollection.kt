@@ -40,5 +40,4 @@ interface CollectorCollection {
     }
 }
 
-fun CollectorCollection.collect(): List<Metric> =
-    collectors.fastFlatMap { it.collect() }
+fun CollectorCollection.collect(): List<Metric> = collectors.fastFlatMap { it.collect() }

@@ -30,9 +30,9 @@ class WorldCollector(private val bootstrap: UnifiedMetricsFabricBootstrap) : Col
 
         levels.forEach { world ->
             val tags = mapOf("world" to world.dimension().identifier().toString())
-            samples.add(GaugeMetric(Metrics.Server.WorldEntitiesCount, tags, world.allEntities.count()))
-            samples.add(GaugeMetric(Metrics.Server.WorldPlayersCount, tags, world.players().size))
-            samples.add(GaugeMetric(Metrics.Server.WorldLoadedChunks, tags, world.chunkSource.loadedChunksCount))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_ENTITIES_COUNT, tags, world.allEntities.count()))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_PLAYERS_COUNT, tags, world.players().size))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_LOADED_CHUNKS, tags, world.chunkSource.loadedChunksCount))
         }
 
         return samples

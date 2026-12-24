@@ -28,11 +28,11 @@ import net.fabricmc.fabric.api.networking.v1.ServerLoginConnectionEvents
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents
 
 class EventsCollection : CollectorCollection {
-    private val loginCounter = Counter(Metrics.Events.Login)
-    private val joinCounter = Counter(Metrics.Events.Join)
-    private val quitCounter = Counter(Metrics.Events.Quit)
-    private val chatCounter = Counter(Metrics.Events.Chat, valueStoreFactory = VolatileDoubleStore)
-    private val pingCounter = Counter(Metrics.Events.Ping)
+    private val loginCounter = Counter(Metrics.Events.LOGIN)
+    private val joinCounter = Counter(Metrics.Events.JOIN)
+    private val quitCounter = Counter(Metrics.Events.QUIT)
+    private val chatCounter = Counter(Metrics.Events.CHAT, valueStoreFactory = VolatileDoubleStore)
+    private val pingCounter = Counter(Metrics.Events.PING)
 
     override val collectors: List<Collector> =
         listOf(loginCounter, joinCounter, quitCounter, chatCounter, pingCounter)
@@ -47,10 +47,10 @@ class EventsCollection : CollectorCollection {
         ServerPlayConnectionEvents.DISCONNECT.register { _, _ ->
             quitCounter.inc()
         }
-        ChatEvent.event.register {
+        ChatEvent.EVENT.register {
             chatCounter.inc()
         }
-        PingEvent.event.register {
+        PingEvent.EVENT.register {
             pingCounter.inc()
         }
     }

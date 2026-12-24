@@ -35,7 +35,7 @@ class TickCollection(bootstrap: UnifiedMetricsBukkitBootstrap) : CollectorCollec
 
     // The callback is called from a single thread
     private val tickDuration = Histogram(
-        Metrics.Server.TickDurationSeconds,
+        Metrics.Server.TICK_DURATION_SECONDS,
         sumStoreFactory = VolatileDoubleStore,
         countStoreFactory = VolatileLongStore
     )

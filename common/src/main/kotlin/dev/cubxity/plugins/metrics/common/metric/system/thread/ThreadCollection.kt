@@ -23,6 +23,5 @@ import dev.cubxity.plugins.metrics.api.metric.collector.CollectorCollection
 class ThreadCollection : CollectorCollection {
     override val collectors: List<Collector> = listOf(ThreadCollector())
 
-    override val isAsync: Boolean
-        get() = true
+    override val isAsync: Boolean get() = true
 }

@@ -35,15 +35,13 @@ class UnifiedMetricsFabricBootstrap : DedicatedServerModInitializer, UnifiedMetr
     private val plugin = UnifiedMetricsFabricPlugin(this)
     lateinit var server: MinecraftServer
 
-    override val type: PlatformType
-        get() = PlatformType.Fabric
+    override val type: PlatformType get() = PlatformType.Fabric
 
     override val version: String = FabricLoader.getInstance()
         .getModContainer("unifiedmetrics").getOrNull()
         ?.metadata?.version?.friendlyString ?: "<unknown>"
 
-    override val serverBrand: String
-        get() = server.serverModName
+    override val serverBrand: String get() = server.serverModName
 
     override val dataDirectory: Path = FabricLoader.getInstance().configDir.resolve("unifiedmetrics")
 

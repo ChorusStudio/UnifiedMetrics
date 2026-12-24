@@ -31,9 +31,9 @@ class BukkitWorldCollector(private val bootstrap: UnifiedMetricsBukkitBootstrap)
 
         worlds.fastForEach { world ->
             val tags = mapOf("world" to world.name)
-            samples.add(GaugeMetric(Metrics.Server.WorldEntitiesCount, tags, world.entities.size))
-            samples.add(GaugeMetric(Metrics.Server.WorldPlayersCount, tags, world.players.size))
-            samples.add(GaugeMetric(Metrics.Server.WorldLoadedChunks, tags, world.loadedChunks.size))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_ENTITIES_COUNT, tags, world.entities.size))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_PLAYERS_COUNT, tags, world.players.size))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_LOADED_CHUNKS, tags, world.loadedChunks.size))
         }
 
         return samples

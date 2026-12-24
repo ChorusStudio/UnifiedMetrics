@@ -27,6 +27,7 @@ import kotlinx.coroutines.*
 import java.net.URI
 import kotlin.math.max
 import kotlin.system.measureTimeMillis
+import kotlin.time.Duration.Companion.milliseconds
 
 class PushGatewayExporter(
     private val api: UnifiedMetrics,
@@ -42,7 +43,7 @@ class PushGatewayExporter(
 
         gateway = PushGateway(URI(config.url).toURL()).apply {
             with(config.authentication) {
-                if (scheme == AuthenticationScheme.Basic) {
+                if (scheme == AuthenticationScheme.BASIC) {
                     setConnectionFactory(BasicAuthHttpConnectionFactory(username, password))
                 }
             }
@@ -68,10 +69,13 @@ class PushGatewayExporter(
 
                         gateway?.push(collection, driver.config.pushGateway.job, groupingKey)
                     } catch (error: Throwable) {
+                        if (error is CancellationException) {
+                            ensureActive()
+                        }
                         api.logger.severe("An error occurred whilst writing samples to Prometheus", error)
                     }
                 }
-                delay(max(0, interval - time))
+                delay(max(0, interval - time).milliseconds)
             }
         }
     }

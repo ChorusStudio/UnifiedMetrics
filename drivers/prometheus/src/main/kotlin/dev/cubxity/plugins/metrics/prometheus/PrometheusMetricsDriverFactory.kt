@@ -24,11 +24,9 @@ import dev.cubxity.plugins.metrics.prometheus.config.PrometheusConfig
 import kotlinx.serialization.KSerializer
 
 object PrometheusMetricsDriverFactory : MetricsDriverFactory<PrometheusConfig> {
-    override val configSerializer: KSerializer<PrometheusConfig>
-        get() = PrometheusConfig.serializer()
+    override val configSerializer: KSerializer<PrometheusConfig> get() = PrometheusConfig.serializer()
 
-    override val defaultConfig: PrometheusConfig
-        get() = PrometheusConfig()
+    override val defaultConfig: PrometheusConfig get() = PrometheusConfig()
 
     override fun createDriver(api: UnifiedMetrics, config: PrometheusConfig): MetricsDriver =
         PrometheusMetricsDriver(api, config)

@@ -21,14 +21,12 @@ import net.fabricmc.fabric.api.event.Event
 import net.fabricmc.fabric.api.event.EventFactory
 
 fun interface ChatEvent {
-
     fun onChat()
 
     companion object {
-        val event: Event<ChatEvent> = EventFactory.createArrayBacked(ChatEvent::class.java) { events ->
-            ChatEvent {
-                events.forEach(ChatEvent::onChat)
-            }
+        @JvmField
+        val EVENT: Event<ChatEvent> = EventFactory.createArrayBacked(ChatEvent::class.java) { events ->
+            ChatEvent { events.forEach(ChatEvent::onChat) }
         }
     }
 

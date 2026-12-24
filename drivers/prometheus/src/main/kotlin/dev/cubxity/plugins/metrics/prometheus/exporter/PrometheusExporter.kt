@@ -37,7 +37,7 @@ fun List<Metric>.toPrometheus(): List<Collector.MetricFamilySamples> {
         map.computeIfAbsent(metric.name) { ArrayList() }.add(metric)
     }
 
-    return map.map { (name, metrics) ->
+    return map.map { [name, metrics] ->
         val type: Collector.Type
         val samples: MutableList<Collector.MetricFamilySamples.Sample>
 
@@ -73,15 +73,15 @@ fun List<Metric>.toPrometheus(): List<Collector.MetricFamilySamples> {
 
                     val bucketName = "${metric.name}_bucket"
 
-                    metric.bucket.fastForEach { bucket ->
+                    metric.bucket.fastForEach { (val upperBound, val cumulativeCount) ->
                         val valuesWithLe = values.toMutableList()
-                        valuesWithLe += bucket.upperBound.toGoString()
+                        valuesWithLe += upperBound.toGoString()
 
                         samples += Collector.MetricFamilySamples.Sample(
                             bucketName,
                             keysWithLe,
                             valuesWithLe,
-                            bucket.cumulativeCount
+                            cumulativeCount
                         )
                     }
 

@@ -38,13 +38,11 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
     private val driverDirectory = plugin.bootstrap.configDirectory.resolve("driver")
 
     private val metricDrivers: MutableMap<String, MetricsDriverFactory<Any>> = HashMap()
-    private val _collections: MutableList<CollectorCollection> = ArrayList()
-
     private var shouldInitialize: Boolean = false
     private var driver: MetricsDriver? = null
 
     override val collections: List<CollectorCollection>
-        get() = _collections
+        field: MutableList<CollectorCollection> = ArrayList()
 
     override fun initialize() {
         shouldInitialize = true
@@ -64,7 +62,7 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
     override fun registerCollection(collection: CollectorCollection) {
         try {
             collection.initialize()
-            _collections.add(collection)
+            collections.add(collection)
         } catch (error: Throwable) {
             plugin.bootstrap.logger.warn("An error occurred whilst registering metric", error)
         }
@@ -72,7 +70,7 @@ class MetricsManagerImpl(private val plugin: UnifiedMetricsPlugin) : MetricsMana
 
     override fun unregisterCollection(collection: CollectorCollection) {
         try {
-            _collections.remove(collection)
+            collections.remove(collection)
             collection.dispose()
         } catch (error: Throwable) {
             plugin.bootstrap.logger.warn("An error occurred whilst unregistering metric", error)

@@ -49,17 +49,13 @@ class UnifiedMetricsVelocityBootstrap @Inject constructor(
 ) : UnifiedMetricsBootstrap {
     private val plugin = UnifiedMetricsVelocityPlugin(this)
 
-    override val type: PlatformType
-        get() = PlatformType.Velocity
+    override val type: PlatformType get() = PlatformType.Velocity
 
-    override val version: String
-        get() = description.version.getOrDefault("<unknown>")
+    override val version: String get() = description.version.getOrDefault("<unknown>")
 
-    override val serverBrand: String
-        get() = server.version.name
+    override val serverBrand: String get() = server.version.name
 
-    override val configDirectory: Path
-        get() = dataDirectory
+    override val configDirectory: Path get() = dataDirectory
 
     override val logger = Slf4jLogger(pluginLogger)
 

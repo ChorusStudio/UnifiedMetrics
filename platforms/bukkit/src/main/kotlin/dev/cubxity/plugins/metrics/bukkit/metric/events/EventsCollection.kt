@@ -36,17 +36,16 @@ import org.bukkit.event.server.ServerListPingEvent
 
 @Suppress("UNUSED_PARAMETER")
 class EventsCollection(private val bootstrap: UnifiedMetricsBukkitBootstrap) : CollectorCollection, Listener {
-    private val loginCounter = Counter(Metrics.Events.Login)
-    private val joinCounter = Counter(Metrics.Events.Join, valueStoreFactory = VolatileDoubleStore)
-    private val quitCounter = Counter(Metrics.Events.Quit, valueStoreFactory = VolatileDoubleStore)
-    private val chatCounter = Counter(Metrics.Events.Chat)
-    private val pingCounter = Counter(Metrics.Events.Ping) // TODO: is this async?
+    private val loginCounter = Counter(Metrics.Events.LOGIN)
+    private val joinCounter = Counter(Metrics.Events.JOIN, valueStoreFactory = VolatileDoubleStore)
+    private val quitCounter = Counter(Metrics.Events.QUIT, valueStoreFactory = VolatileDoubleStore)
+    private val chatCounter = Counter(Metrics.Events.CHAT)
+    private val pingCounter = Counter(Metrics.Events.PING) // TODO: is this async?
 
     override val collectors: List<Collector> =
         listOf(loginCounter, joinCounter, quitCounter, chatCounter, pingCounter)
 
-    override val isAsync: Boolean
-        get() = true
+    override val isAsync: Boolean get() = true
 
     override fun initialize() {
         bootstrap.server.pluginManager.registerEvents(this, bootstrap)

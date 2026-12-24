@@ -31,9 +31,9 @@ class PaperWorldCollector(private val bootstrap: UnifiedMetricsBukkitBootstrap) 
 
         worlds.fastForEach { world ->
             val tags = mapOf("world" to world.name)
-            samples.add(GaugeMetric(Metrics.Server.WorldEntitiesCount, tags, world.entityCount))
-            samples.add(GaugeMetric(Metrics.Server.WorldPlayersCount, tags, world.playerCount))
-            samples.add(GaugeMetric(Metrics.Server.WorldLoadedChunks, tags, world.chunkCount))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_ENTITIES_COUNT, tags, world.entityCount))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_PLAYERS_COUNT, tags, world.playerCount))
+            samples.add(GaugeMetric(Metrics.Server.WORLD_LOADED_CHUNKS, tags, world.chunkCount))
         }
 
         return samples

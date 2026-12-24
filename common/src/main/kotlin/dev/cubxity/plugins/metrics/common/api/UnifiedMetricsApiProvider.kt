@@ -27,15 +27,11 @@ import kotlinx.coroutines.CoroutineDispatcher
 open class UnifiedMetricsApiProvider(val plugin: UnifiedMetricsPlugin) : UnifiedMetrics {
     override val platform: Platform = PlatformImpl(plugin)
 
-    override val serverName: String
-        get() = plugin.config.server.name
+    override val serverName: String get() = plugin.config.server.name
 
-    override val logger: Logger
-        get() = plugin.bootstrap.logger
+    override val logger: Logger get() = plugin.bootstrap.logger
 
-    override val dispatcher: CoroutineDispatcher
-        get() = plugin.bootstrap.dispatcher
+    override val dispatcher: CoroutineDispatcher get() = plugin.bootstrap.dispatcher
 
-    override val metricsManager: MetricsManager =
-        MetricsManagerImpl(plugin)
+    override val metricsManager: MetricsManager = MetricsManagerImpl(plugin)
 }

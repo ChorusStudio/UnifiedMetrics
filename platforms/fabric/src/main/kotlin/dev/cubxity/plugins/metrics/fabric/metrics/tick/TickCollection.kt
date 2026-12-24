@@ -29,7 +29,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 
 class TickCollection : CollectorCollection {
     private val tickDuration = Histogram(
-        Metrics.Server.TickDurationSeconds,
+        Metrics.Server.TICK_DURATION_SECONDS,
         sumStoreFactory = VolatileDoubleStore,
         countStoreFactory = VolatileLongStore
     )
