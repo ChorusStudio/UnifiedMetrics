@@ -30,7 +30,7 @@ class ProcessCollector : Collector {
     private val osBean = ManagementFactory.getOperatingSystemMXBean()
     private val runtimeBean = ManagementFactory.getRuntimeMXBean()
 
-    override fun collect(): List<Metric> = ArrayList<Metric>(3).apply {
+    override fun collect(): List<Metric> = ArrayList<Metric>().apply {
         (osBean as? OperatingSystemMXBean)?.apply {
             add(GaugeMetric("process_cpu_load_ratio", value = processCpuLoad))
             add(CounterMetric("process_cpu_seconds_total", value = processCpuTime / NANOSECONDS_PER_SECOND))

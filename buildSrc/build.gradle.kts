@@ -10,6 +10,7 @@ repositories {
 dependencies {
     plugin(libs.plugins.kotlin.jvm)
     plugin(libs.plugins.shadow)
+    plugin(libs.plugins.detekt)
 }
 
 fun DependencyHandler.plugin(plugin: Provider<PluginDependency>) {

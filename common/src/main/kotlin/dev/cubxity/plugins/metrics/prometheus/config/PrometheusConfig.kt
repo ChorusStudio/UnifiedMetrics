@@ -17,7 +17,6 @@
 
 package dev.cubxity.plugins.metrics.prometheus.config
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable

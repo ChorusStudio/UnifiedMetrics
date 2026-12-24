@@ -4,6 +4,7 @@ fabric-loom = "1.20.2"
 
 kotlin = "2.5.0"
 kotlinx-coroutines = "1.11.0"
+detekt = "2.0.0-alpha.8"
 shadow = "9.6.1"
 
 # Minecraft
@@ -27,9 +28,14 @@ slf4j = "2.0.20"
 loom-remap = { id = "net.fabricmc.fabric-loom-remap", version.ref = "fabric-loom" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
 
 [libraries]
+# Detekt Plugins
+#noinspection UnusedVersionCatalogEntry
+detekt-formatting = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+
 # Minecraft
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 

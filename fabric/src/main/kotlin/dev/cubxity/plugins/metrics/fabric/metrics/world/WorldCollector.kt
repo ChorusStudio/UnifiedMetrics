@@ -26,7 +26,7 @@ import dev.cubxity.plugins.metrics.fabric.bootstrap.UnifiedMetricsFabricBootstra
 class WorldCollector(private val bootstrap: UnifiedMetricsFabricBootstrap) : Collector {
     override fun collect(): List<Metric> {
         val levels = bootstrap.server.allLevels
-        val samples = ArrayList<Metric>(levels.count() * 3)
+        val samples = ArrayList<Metric>()
 
         levels.forEach { world ->
             val tags = mapOf("world" to world.dimension().identifier().toString())

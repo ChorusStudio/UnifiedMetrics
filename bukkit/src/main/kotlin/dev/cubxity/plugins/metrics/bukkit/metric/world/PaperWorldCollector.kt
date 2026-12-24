@@ -27,7 +27,7 @@ import dev.cubxity.plugins.metrics.common.metric.Metrics
 class PaperWorldCollector(private val bootstrap: UnifiedMetricsBukkitBootstrap) : Collector {
     override fun collect(): List<Metric> {
         val worlds = bootstrap.server.worlds
-        val samples = ArrayList<Metric>(worlds.size * 3)
+        val samples = ArrayList<Metric>()
 
         worlds.fastForEach { world ->
             val tags = mapOf("world" to world.name)

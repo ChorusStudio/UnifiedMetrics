@@ -20,13 +20,13 @@ package dev.cubxity.plugins.metrics.bukkit.util
 fun classExists(className: String): Boolean = try {
     Class.forName(className)
     true
-} catch (e: ClassNotFoundException) {
+} catch (ignored: ClassNotFoundException) {
     false
 }
 
 fun declaredMethodExists(className: String, methodName: String, vararg parameterTypes: Class<*>): Boolean = try {
     Class.forName(className).getDeclaredMethod(methodName, *parameterTypes)
     true
-} catch (e: ReflectiveOperationException) {
+} catch (ignored: ReflectiveOperationException) {
     false
 }

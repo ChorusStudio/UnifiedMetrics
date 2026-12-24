@@ -28,9 +28,9 @@ import dev.cubxity.plugins.metrics.common.metric.system.gc.GCCollection
 import dev.cubxity.plugins.metrics.common.metric.system.memory.MemoryCollector
 import dev.cubxity.plugins.metrics.common.metric.system.process.ProcessCollector
 import dev.cubxity.plugins.metrics.common.metric.system.thread.ThreadCollector
-import java.nio.file.Files
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
+import java.nio.file.Files
 
 abstract class AbstractUnifiedMetricsPlugin {
     abstract val bootstrap: UnifiedMetricsBootstrap
@@ -38,11 +38,9 @@ abstract class AbstractUnifiedMetricsPlugin {
     private var _config: UnifiedMetricsConfig? = null
     private var _apiProvider: UnifiedMetricsApiProvider? = null
 
-    val config: UnifiedMetricsConfig
-        get() = _config ?: error("The UnifiedMetrics plugin is not loaded.")
+    val config: UnifiedMetricsConfig get() = _config ?: error("The UnifiedMetrics plugin is not loaded.")
 
-    val apiProvider: UnifiedMetricsApiProvider
-        get() = _apiProvider ?: error("The UnifiedMetrics plugin is not loaded.")
+    val apiProvider: UnifiedMetricsApiProvider get() = _apiProvider ?: error("The UnifiedMetrics plugin is not loaded.")
 
     fun enable() {
         Files.createDirectories(bootstrap.dataDirectory)

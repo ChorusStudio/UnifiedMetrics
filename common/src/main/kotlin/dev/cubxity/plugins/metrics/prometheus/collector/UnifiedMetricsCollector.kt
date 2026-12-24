@@ -23,8 +23,8 @@ import io.prometheus.client.Collector
 import kotlinx.coroutines.runBlocking
 
 class UnifiedMetricsCollector(private val api: UnifiedMetrics) : Collector() {
-    override fun collect(): List<MetricFamilySamples> {
-        return try {
+    override fun collect(): List<MetricFamilySamples> =
+        try {
             val metrics = runBlocking {
                 api.metricsManager.collect()
             }
@@ -34,5 +34,4 @@ class UnifiedMetricsCollector(private val api: UnifiedMetrics) : Collector() {
             api.logger.error("An error occurred whilst collecting metrics", exception)
             emptyList()
         }
-    }
 }

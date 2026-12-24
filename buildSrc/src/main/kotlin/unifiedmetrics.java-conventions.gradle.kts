@@ -3,6 +3,13 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     `java-library`
     id("org.jetbrains.kotlin.jvm")
+    id("dev.detekt")
+}
+
+val detektFormatting = the<VersionCatalogsExtension>().named("libs").findLibrary("detekt-formatting").get()
+
+dependencies {
+    detektPlugins(detektFormatting)
 }
 
 group = "dev.cubxity.plugins"
@@ -36,4 +43,11 @@ tasks.withType<ProcessResources>().configureEach {
     filesMatching(listOf("plugin.yml", "velocity-plugin.json", "fabric.mod.json")) {
         expand("version" to pluginVersion)
     }
+}
+
+detekt {
+    config.setFrom(layout.settingsDirectory.file("config/detekt/detekt.yml"))
+    buildUponDefaultConfig.set(true)
+    parallel.set(true)
+    autoCorrect.set(true)
 }

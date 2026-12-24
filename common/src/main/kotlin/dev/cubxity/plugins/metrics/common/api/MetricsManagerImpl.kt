@@ -27,9 +27,9 @@ import dev.cubxity.plugins.metrics.common.plugin.AbstractUnifiedMetricsPlugin
 import dev.cubxity.plugins.metrics.common.plugin.dispatcher.CurrentThreadDispatcher
 import dev.cubxity.plugins.metrics.prometheus.PrometheusMetricsDriver
 import dev.cubxity.plugins.metrics.prometheus.config.PrometheusConfig
+import kotlinx.coroutines.withContext
 import java.nio.file.Files
 import kotlin.system.measureTimeMillis
-import kotlinx.coroutines.withContext
 
 class MetricsManagerImpl(private val plugin: AbstractUnifiedMetricsPlugin) : MetricsManager {
     private val driverDirectory = plugin.bootstrap.dataDirectory.resolve("driver")

@@ -31,7 +31,7 @@ class BukkitDispatcher(private val plugin: JavaPlugin) : CoroutineDispatcher(), 
             Runnable {
                 continuation.apply { resumeUndispatched(Unit) }
             },
-            timeMillis / 50
+            timeMillis / MILLISECONDS_PER_TICK
         )
         continuation.invokeOnCancellation { task.cancel() }
     }
@@ -46,5 +46,9 @@ class BukkitDispatcher(private val plugin: JavaPlugin) : CoroutineDispatcher(), 
         } else {
             plugin.server.scheduler.runTask(plugin, block)
         }
+    }
+
+    private companion object {
+        const val MILLISECONDS_PER_TICK = 50L
     }
 }

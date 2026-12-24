@@ -19,8 +19,8 @@ package dev.cubxity.plugins.metrics.velocity.metric.server
 
 import dev.cubxity.plugins.metrics.api.metric.collector.Collector
 import dev.cubxity.plugins.metrics.api.metric.data.Metric
-import dev.cubxity.plugins.metrics.common.metric.server.PingCollector as SharedPingCollector
 import dev.cubxity.plugins.metrics.velocity.bootstrap.UnifiedMetricsVelocityBootstrap
+import dev.cubxity.plugins.metrics.common.metric.server.PingCollector as SharedPingCollector
 
 class PingCollector(bootstrap: UnifiedMetricsVelocityBootstrap) : Collector {
     private val collector = SharedPingCollector { bootstrap.server.allPlayers.map { it.ping } }

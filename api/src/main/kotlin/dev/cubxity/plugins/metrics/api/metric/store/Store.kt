@@ -23,6 +23,6 @@ interface Store<T> {
     fun get(): T
 }
 
-interface StoreFactory<T: Store<*>> {
+interface StoreFactory<T : Store<*>> {
     fun create(): T
 }
